@@ -93,7 +93,6 @@ background-size:100% 11px,100% 11px;background-position:0 11px,0 calc(100% - 11p
 .film .mat img{position:relative;z-index:1}
 .film img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;filter:grayscale(1) contrast(1.35) brightness(1.05);transition:filter .4s}
 .film img:hover{filter:grayscale(0) contrast(1)}
-.tape{position:relative;margin:-14px auto 0;width:max-content;max-width:90%;padding:6px 34px 8px;background:#8e1a22;color:#f3ead9;font:italic 500 34px/1 "Cormorant Garamond",serif;letter-spacing:.02em;transform:rotate(2deg);box-shadow:0 6px 14px rgba(0,0,0,.35)}
 @media(max-width:820px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
 
 /* results */
@@ -132,21 +131,31 @@ details .body{padding:6px 4px 26px;max-width:70ch;color:var(--rose)}
 .story{background:radial-gradient(90% 120% at 0% 0%,#4a0d16 0%,var(--bg) 55%)}
 .story .top{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
 .story .ctrl{display:flex;gap:8px}
-.strip{margin-top:36px;background:#a3202a;padding:34px 0;transform:rotate(-1.2deg);box-shadow:0 18px 40px rgba(0,0,0,.4);
-background-image:radial-gradient(circle at 50% 50%,var(--bg) 0 0),repeating-linear-gradient(90deg,transparent 0 14px,#efe4d2 14px 30px,transparent 30px 44px),repeating-linear-gradient(90deg,transparent 0 14px,#efe4d2 14px 30px,transparent 30px 44px);
-background-size:0 0,100% 12px,100% 12px;background-position:0 0,0 11px,0 calc(100% - 11px);background-repeat:no-repeat,repeat-x,repeat-x}
-.rail{display:grid;grid-auto-flow:column;grid-auto-columns:min(300px,78%);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 14px;scrollbar-width:none}
+.strip{position:relative;margin-top:44px}
+.strip::before{content:"";position:absolute;left:-5vw;right:-5vw;top:30px;height:1px;background:linear-gradient(90deg,transparent,rgba(239,228,210,.45) 8%,rgba(239,228,210,.45) 92%,transparent)}
+.rail{isolation:isolate;display:grid;grid-auto-flow:column;grid-auto-columns:min(290px,78%);gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 14px 34px;scrollbar-width:none}
 .rail::-webkit-scrollbar{display:none}
-.card{scroll-snap-align:center;aspect-ratio:4/3.4;background:radial-gradient(120% 90% at 30% 20%,#55504c 0%,#1d1a19 70%,#0d0b0b 100%);color:var(--cream);padding:22px;display:flex;flex-direction:column;filter:none;transition:transform .3s}
-.card:hover{transform:scale(1.03)}
-.card .y{font-family:"Pinyon Script",cursive;font-size:58px;line-height:1;color:#f1e6d4}
-.card h3{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:32px;line-height:1.05;margin:auto 0 6px;color:#f3b9b4}
-.card p{margin:0;font-size:15px;color:#d9cfc2;line-height:1.45}
+.card{position:relative;scroll-snap-align:center;min-height:300px;color:var(--ink);padding:34px 26px 28px;display:flex;flex-direction:column;transform:rotate(var(--cr,0deg));transition:transform .3s}
+.card:nth-child(odd){--cr:-1.4deg}.card:nth-child(even){--cr:1.1deg;margin-top:14px}
+.card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(165deg,#f6edda 0%,#eadcc0 60%,#dcc7a2 100%);filter:url(#torn) drop-shadow(0 14px 18px rgba(8,1,2,.45))}
+.card::after{content:"";position:absolute;left:50%;top:-6px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e0545f,#8e1a22 70%);box-shadow:0 3px 4px rgba(0,0,0,.4)}
+.card:hover{transform:rotate(0deg) translateY(-4px)}
+.card .y{font-family:"Pinyon Script",cursive;font-size:56px;line-height:1;color:#8e1a22}
+.card h3{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:30px;line-height:1.05;margin:auto 0 8px;color:var(--ink)}
+.card p{margin:0;font-size:15px;color:#5a3a35;line-height:1.45}
 
 /* skills */
 .skills{overflow:hidden;background:radial-gradient(70% 60% at 50% 55%,#4a0d16 0%,var(--bg) 70%)}
 .sk-top{display:flex;justify-content:space-between;align-items:end;gap:20px 40px;flex-wrap:wrap}
-.sk-top .lead{max-width:38ch;margin:0}
+.sk-top{position:relative}
+.sk-hint{position:relative;align-self:end;margin:0 4% -70px auto;display:flex;align-items:flex-start;gap:4px;color:var(--rose);font:italic 500 clamp(20px,2vw,26px)/1.15 "Cormorant Garamond",serif;z-index:2;pointer-events:none}
+.sk-hint span{transform:rotate(-4deg);margin-top:-6px}
+.sk-hint svg{width:clamp(90px,9vw,130px);height:auto;margin-top:10px;overflow:visible}
+.sk-hint path{fill:none;stroke:var(--rose);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sk-hint .ar{stroke-dasharray:360;stroke-dashoffset:360;transition:stroke-dashoffset 1.4s ease}
+.sk-hint .ah{stroke-dasharray:50;stroke-dashoffset:50;transition:stroke-dashoffset .4s ease 1.3s}
+.sk-hint.on .ar,.sk-hint.on .ah{stroke-dashoffset:0}
+@media(max-width:700px){.sk-hint{margin:0 0 -40px auto}.sk-hint svg{width:80px}}
 .orb{position:relative;height:min(660px,118vw);max-width:980px;margin:16px auto 0;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;contain:layout paint}
 .orb.grab{cursor:grabbing}
 .orb::before{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,rgba(194,40,58,.45),rgba(194,40,58,0) 65%)}
@@ -257,7 +266,6 @@ html.nc,html.nc *{cursor:none!important}
         <span class="mat"><img src="img/camera.jpg" alt="Avery taking a photo with a film camera" width="600" height="800"></span>
         <span class="mat"><img src="img/booth2.jpg" alt="Avery looking away in the photo booth" width="270" height="360"></span>
       </div>
-      <div class="tape">avery le</div>
     </div>
   </div>
 </section>
@@ -330,7 +338,9 @@ html.nc,html.nc *{cursor:none!important}
   <div class="wrap">
     <div class="sk-top">
       <h2 class="big serif"><em>What I work with</em></h2>
-      <p class="lead">Python sits at the center, with the AI and cloud tools I use every day around it. Hover a tile to see what it is, or drag the sphere around.</p>
+      <div class="sk-hint"><span>hover a tile,<br>or give it a spin</span>
+        <svg viewBox="0 0 140 150" aria-hidden="true"><path class="ar" d="M104 8 C130 30 128 66 98 70 C72 73 70 46 90 46 C112 46 112 86 86 108 C70 122 52 130 34 134"/><path class="ah" d="M48 122 L32 135 L52 142"/></svg>
+      </div>
     </div>
     <div class="orb" id="orb" data-cur="drag" aria-hidden="true"></div>
     <ul class="sr" id="skList"></ul>
@@ -715,6 +725,12 @@ const nextPrint = () => {
 };
 pr.addEventListener('click', nextPrint);
 pr.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') { e.preventDefault(); nextPrint(); } });
+
+
+/* ---------- skills hint ---------- */
+const hint = $('.sk-hint');
+if (still) hint.classList.add('on');
+else { const ho = new IntersectionObserver(es => { if (es[0].isIntersecting) { hint.classList.add('on'); ho.disconnect(); } }, {threshold: .6}); ho.observe(hint); }
 
 /* ---------- copy ---------- */
 const copy = $('#copy');
