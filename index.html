@@ -11,7 +11,7 @@
 <style>
 :root{color-scheme:dark;--bg:#2a060b;--deep:#170306;--red:#7e1422;--crim:#c2283a;--cream:#efe4d2;--rose:#d9b8ad;--mute:#b9938b;--ink:#260a0e}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--cream);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 a{color:inherit}
@@ -52,8 +52,8 @@ nav a:hover{background:var(--red);color:var(--cream)}
 .blob svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .blob .txt{position:absolute;inset:12% 16%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--ink)}
 .blob h3{font-family:"Pinyon Script",cursive;font-size:clamp(40px,4.6vw,66px);line-height:1}
-.blob h3 small{display:block;font-family:"Cormorant Garamond",serif;font-size:.55em;line-height:1.2}
-.blob p{font-size:16px;margin:12px 0 0;color:#4a1a1f;max-width:40ch}
+.blob h3 small{display:block;font:italic 500 .55em/1 "Cormorant Garamond",serif;letter-spacing:.02em;margin-top:.12em}
+.blob p{text-wrap:balance;font-size:16px;margin:12px 0 0;color:#4a1a1f;max-width:40ch}
 .obj{font-family:inherit;position:absolute;width:170px;height:170px;transform:translate(-50%,-50%) rotate(var(--r,0deg));background:none;border:0;padding:0;cursor:grab;z-index:2;touch-action:none;transition:scale .25s}
 .obj:hover{scale:1.05}
 .obj.drag{cursor:grabbing;z-index:5;scale:1.08;transition:none}
@@ -67,9 +67,10 @@ nav a:hover{background:var(--red);color:var(--cream)}
 @media(max-width:899px){
   .desk{height:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
   .blob{position:relative;left:auto;top:auto;transform:none;width:100%;grid-column:1/-1;margin-bottom:12px}
-  .blob{aspect-ratio:auto;min-height:340px}
-  .blob .txt{inset:14% 11%}
-  .blob p{font-size:15px}
+  .blob{aspect-ratio:auto;min-height:0}
+  .blob .txt{position:relative;inset:auto;padding:17% 17% 19%}
+  .blob h3{font-size:clamp(28px,7.8vw,38px);text-wrap:balance;margin:0}
+  .blob p{font-size:15px;line-height:1.5}
   .obj{position:relative;left:auto!important;top:auto!important;transform:none;width:100%;height:auto;aspect-ratio:1;touch-action:auto;cursor:pointer}
   .obj .capsvg{display:none}
   .obj .lbl{display:block;position:absolute;left:0;right:0;bottom:-4px;text-align:center;font-size:14px;color:var(--rose)}
@@ -168,7 +169,7 @@ details .body{padding:6px 4px 26px;max-width:70ch;color:var(--rose)}
 .skills .grp b{color:var(--cream);font-weight:600;display:block}
 
 /* off the clock */
-.off{background:radial-gradient(80% 70% at 100% 0%,#4a0d16 0%,var(--bg) 60%)}
+.off{overflow-x:clip;background:radial-gradient(80% 70% at 100% 0%,#4a0d16 0%,var(--bg) 60%)}
 .off .lead{max-width:46ch;margin:14px 0 0}
 .off-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,70px);margin-top:clamp(36px,5vw,60px);align-items:start}
 @media(max-width:860px){.off-grid{grid-template-columns:minmax(0,1fr)}}
@@ -286,7 +287,7 @@ html.nc,html.nc *{cursor:none!important}
         <path d="M96 186 C84 112 184 64 318 68" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
       </svg>
       <div class="txt" aria-live="polite">
-        <h3 id="bt">What I Bring<small>to the</small>Table</h3>
+        <h3 id="bt">What I bring<small>to the table</small></h3>
         <p id="bd">Pick something up off the desk to see what it means.</p>
       </div>
     </div>
@@ -435,7 +436,7 @@ const art = {
     <path d="M48 86 Q58 78 70 80 M120 86 Q130 78 142 80" stroke="#fff" stroke-opacity=".45" stroke-width="3" fill="none" stroke-linecap="round"/>`,
   calc: `${shadow(106,108,70,88)}
     <g transform="rotate(7 100 100)"><rect x="46" y="20" width="108" height="160" rx="12" fill="#cfc6b8"/><rect x="46" y="20" width="108" height="160" rx="12" fill="url(#cl)"/>
-    <rect x="58" y="32" width="84" height="32" rx="5" fill="#2c3a30"/><text x="134" y="56" text-anchor="end" font-family="Hanken Grotesk,sans-serif" font-size="18" fill="#b9d3b8">2,000→3</text>
+    <rect x="58" y="32" width="84" height="32" rx="5" fill="#2c3a30"/><text x="134" y="56" text-anchor="end" font-family="Hanken Grotesk,sans-serif" font-size="18" fill="#b9d3b8">1+1=2</text>
     ${[0,1,2,3].map(r=>[0,1,2].map(c=>`<rect x="${60+c*28}" y="${76+r*24}" width="22" height="17" rx="4" fill="${c===2&&r===3?'#8f1c28':'#efe8dd'}"/>`).join('')).join('')}</g>
     <defs><linearGradient id="cl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity=".15"/></linearGradient></defs>`,
   camera: `${shadow(104,120,86,56)}
@@ -457,7 +458,7 @@ const items = [
   {k:'coffee', x:13, y:66, r:-8, cap:'break fast, fix fast', lbl:'Coffee', t:'Break fast, fix fast', d:'I move quickly and fix things the same day. When the work calls for it, I slow down and sweat every detail.'},
   {k:'notebook', x:86, y:60, r:6, cap:'evals that tell the truth', lbl:'Notebook', t:'Honest evals', d:'LangSmith evals and monitoring that score agent output and show exactly where agents fail in production traces.'},
   {k:'glasses', x:15, y:20, r:-14, cap:'a researcher’s eye', lbl:'Glasses', t:'Research rigor', d:'200+ PyTorch experiments on latent representations of video, with a 58% improvement on a new timestamp-prediction task.'},
-  {k:'calc', x:85, y:17, r:4, cap:'math you can audit', lbl:'Calculator', t:'Math you can audit', d:'Financial math runs in a deterministic engine instead of the LLM, so every number in a deal analysis can be checked. Plus: inference cost cut from about $2,000 to $3 a month.'},
+  {k:'calc', x:85, y:17, r:4, cap:'math you can audit', lbl:'Calculator', t:'Math you can audit', d:'Financial math runs in a deterministic engine instead of the LLM, so every number in a deal analysis can be checked.'},
   {k:'camera', x:34, y:88, r:-4, cap:'a storyteller at heart', lbl:'Camera', t:'A creative eye', d:'I ran a vlog channel in 2021: filming, editing and telling stories. I still build like a storyteller.'},
   {k:'medal', x:66, y:88, r:8, cap:'chasing the impossible', lbl:'Medal', t:'Chasing the impossible', d:'Competition wins in Vietnam in 2017, an AWS Machine Learning Scholarship in 2021, and the habit of going after hard things never left.'}
 ];
@@ -504,7 +505,7 @@ objs.forEach((b, i) => {
 });
 $('#tidy').addEventListener('click', () => {
   objs.forEach((b, i) => { b.style.left = items[i].x + '%'; b.style.top = items[i].y + '%'; b.setAttribute('aria-pressed', 'false'); });
-  bt.innerHTML = 'What I Bring<small>to the</small>Table';
+  bt.innerHTML = 'What I bring<small>to the table</small>';
   bd.textContent = 'Pick something up off the desk to see what it means.';
 });
 
