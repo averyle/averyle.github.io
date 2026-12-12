@@ -99,16 +99,13 @@ background-size:100% 11px,100% 11px;background-position:0 11px,0 calc(100% - 11p
 .results{background:var(--deep)}
 .results .rl{margin-top:36px}
 .results h2{margin-bottom:18px}
-.switch{display:flex;gap:8px;margin:34px 0 26px;flex-wrap:wrap}
-.meters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
-.meter{border:1px solid rgba(239,228,210,.22);border-radius:28px;padding:clamp(22px,3vw,34px);background:rgba(126,20,34,.18)}
-.meter .k{color:var(--rose);font-size:16px}
-.meter .v{font-family:"Cormorant Garamond",serif;font-size:clamp(64px,8vw,104px);line-height:1;margin:8px 0 6px}
-.meter .why{font-size:15px;color:var(--mute);margin:0}
-.track{position:relative;height:14px;border-radius:999px;background:rgba(239,228,210,.12);margin:18px 0 14px;overflow:hidden}
-.track i{position:absolute;top:0;bottom:0;border-radius:999px;background:var(--crim);transition:left .7s cubic-bezier(.6,0,.2,1),width .7s cubic-bezier(.6,0,.2,1)}
-.mini{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:30px;color:var(--rose)}
-.mini b{display:block;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:44px;line-height:1.1;color:var(--cream)}
+.results h2{font-size:clamp(44px,6vw,80px);line-height:1;margin:0 0 18px;font-weight:400}
+.results .lead{max-width:640px}
+.did{list-style:none;padding:0;margin:34px 0 0;counter-reset:d;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:0 28px}
+.did li{counter-increment:d;border-top:1px solid rgba(239,228,210,.2);padding:18px 0 22px}
+.did li::before{content:counter(d,decimal-leading-zero);display:block;font:italic 500 15px/1 "Cormorant Garamond",serif;color:var(--rose);margin-bottom:10px}
+.did b{display:block;font:500 clamp(24px,2.4vw,30px)/1.15 "Cormorant Garamond",serif;color:var(--cream);margin-bottom:8px}
+.did span{display:block;font-size:15px;color:var(--mute);line-height:1.55}
 
 /* work list */
 .work h2{margin-bottom:12px}
@@ -143,6 +140,7 @@ details .body{padding:6px 4px 26px;max-width:70ch;color:var(--rose)}
 .card .y{font-family:"Pinyon Script",cursive;font-size:56px;line-height:1;color:#8e1a22}
 .card h3{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:30px;line-height:1.05;margin:auto 0 8px;color:var(--ink)}
 .card p{margin:0;font-size:15px;color:#5a3a35;line-height:1.45}
+.card p a{color:#8e1a22;text-decoration:underline;text-underline-offset:3px}
 
 /* skills */
 .skills{overflow:hidden;background:radial-gradient(70% 60% at 50% 55%,#4a0d16 0%,var(--bg) 70%)}
@@ -299,32 +297,14 @@ html.nc,html.nc *{cursor:none!important}
 
 <section class="band results" id="results">
   <div class="wrap">
-    <h2 class="big serif"><em>Results you can feel</em></h2>
-    <p class="lead">Since 04/2024 I've been an AI engineer at HorAIzen, an AI platform that helps real estate investors analyze deals. Flip between before and after my work:</p>
-    <div class="switch" role="group" aria-label="Compare before and after">
-      <button class="pill" id="sBefore" type="button" aria-pressed="false" data-cur="before">Before</button>
-      <button class="pill" id="sAfter" type="button" aria-pressed="true" data-cur="after">After</button>
-    </div>
-    <div class="meters">
-      <div class="meter">
-        <div class="k">Monthly inference cost</div>
-        <div class="v" id="cost">$3</div>
-        <div class="track"><i id="costBar" style="left:0;width:.4%"></i></div>
-        <p class="why" id="costWhy">Moved containerized inference from ECS to Lambda with a custom warm-up step.</p>
-      </div>
-      <div class="meter">
-        <div class="k">Comp relevance for ARV estimates</div>
-        <div class="v" id="comp">7–10<span style="font-size:.4em">/10</span></div>
-        <div class="track"><i id="compBar" style="left:60%;width:40%"></i></div>
-        <p class="why" id="compWhy">Rebuilt how the comps agent pulls and ranks market data so it favors recent, accurate sales.</p>
-      </div>
-    </div>
-    <div class="mini">
-      <div><b>1,400+</b>users on my document pipeline</div>
-      <div><b>½</b>the processing time</div>
-      <div><b>4</b>engineers mentored</div>
-      <div><b>58%</b>gain in my research</div>
-    </div>
+    <h2 class="serif"><em>What I worked on</em></h2>
+    <p class="lead">From 04/2024 to 2026 I was an AI engineer at HorAIzen, an AI platform that helps real estate investors analyze deals. A few things I built there:</p>
+    <ol class="did">
+      <li><b>Deal agents</b><span>Agents that research a property, estimate its value and write the analysis an investor reads before deciding.</span></li>
+      <li><b>Better comps</b><span>Reworked how the comps agent pulls and ranks market data, so estimates lean on recent, accurate sales.</span></li>
+      <li><b>Document pipeline</b><span>A pipeline that reads leases and financial statements and turns them into clean data our users work from.</span></li>
+      <li><b>Cheaper inference</b><span>Moved containerized inference from ECS to Lambda with a custom warm-up step, which cut our cloud bill a lot.</span></li>
+    </ol>
     <a class="pill rl" href="resume.pdf" download="Avery-Le-Resume.pdf" data-cur="download">Download my résumé</a>
   </div>
 </section>
@@ -474,7 +454,7 @@ const art = {
     <defs><radialGradient id="gd" cx=".35" cy=".3"><stop offset="0" stop-color="#fbe7a8" stop-opacity=".9"/><stop offset=".6" stop-color="#c99a3a" stop-opacity=".2"/><stop offset="1" stop-color="#6d4a12" stop-opacity=".8"/></radialGradient></defs>`
 };
 const items = [
-  {k:'coffee', x:13, y:66, r:-8, cap:'same-day fixes, every day', lbl:'Coffee', t:'Same-day fixes', d:'I scope features with product, fix bugs the same day with QA, and mentor 4 engineers.'},
+  {k:'coffee', x:13, y:66, r:-8, cap:'break fast, fix fast', lbl:'Coffee', t:'Break fast, fix fast', d:'I move quickly and fix things the same day. When the work calls for it, I slow down and sweat every detail.'},
   {k:'notebook', x:86, y:60, r:6, cap:'evals that tell the truth', lbl:'Notebook', t:'Honest evals', d:'LangSmith evals and monitoring that score agent output and show exactly where agents fail in production traces.'},
   {k:'glasses', x:15, y:20, r:-14, cap:'a researcher’s eye', lbl:'Glasses', t:'Research rigor', d:'200+ PyTorch experiments on latent representations of video, with a 58% improvement on a new timestamp-prediction task.'},
   {k:'calc', x:85, y:17, r:4, cap:'math you can audit', lbl:'Calculator', t:'Math you can audit', d:'Financial math runs in a deterministic engine instead of the LLM, so every number in a deal analysis can be checked. Plus: inference cost cut from about $2,000 to $3 a month.'},
@@ -528,34 +508,7 @@ $('#tidy').addEventListener('click', () => {
   bd.textContent = 'Pick something up off the desk to see what it means.';
 });
 
-/* ---------- results toggle ---------- */
-const states = {
-  before: {cost: 2000, cw: 100, why: 'Containerized inference jobs running around the clock on ECS.', cl: 0, cwid: 50, comp: '1–5', compWhy: 'The comps agent often pulled stale or poorly matched sales.'},
-  after: {cost: 3, cw: .4, why: 'Moved containerized inference from ECS to Lambda with a custom warm-up step.', cl: 60, cwid: 40, comp: '7–10', compWhy: 'Rebuilt how the comps agent pulls and ranks market data so it favors recent, accurate sales.'}
-};
-let curCost = 3, raf = 0;
-const setState = k => {
-  const s = states[k];
-  $('#sBefore').setAttribute('aria-pressed', k === 'before');
-  $('#sAfter').setAttribute('aria-pressed', k === 'after');
-  $('#costBar').style.width = s.cw + '%';
-  $('#costWhy').textContent = s.why;
-  $('#compBar').style.left = s.cl + '%';
-  $('#compBar').style.width = s.cwid + '%';
-  $('#comp').innerHTML = s.comp + '<span style="font-size:.4em">/10</span>';
-  $('#compWhy').textContent = s.compWhy;
-  const from = curCost, to = s.cost, t0 = performance.now();
-  cancelAnimationFrame(raf);
-  const step = now => {
-    const p = still ? 1 : Math.min((now - t0) / 900, 1), e = 1 - (1 - p) ** 3;
-    curCost = Math.round(from + (to - from) * e);
-    $('#cost').textContent = '$' + curCost.toLocaleString('en-US');
-    if (p < 1) raf = requestAnimationFrame(step);
-  };
-  raf = requestAnimationFrame(step);
-};
-$('#sBefore').addEventListener('click', () => setState('before'));
-$('#sAfter').addEventListener('click', () => setState('after'));
+
 
 
 /* ---------- timeline ---------- */
@@ -565,7 +518,8 @@ const road = [
   ['2021', 'A vlog channel', 'Filming, editing and telling stories. The creative side never left.'],
   ['2022', 'NSF-funded research', 'Video understanding research at Western Washington University, plus the International Achievement Award, 2022–2024.'],
   ['2024', 'B.S. Computer Science', 'With a minor in mathematics, from Western Washington University in 03/2024.'],
-  ['Now', 'AI Engineer', 'Building agents at HorAIzen that investors use to make real decisions.']
+  ['2024–26', 'AI Engineer', 'Built agents at HorAIzen that real estate investors used to analyze deals.'],
+  ['Next', 'Open to new roles', 'Looking for the next hard problem in AI. If you have one, <a href="#contact">I’d love to hear it</a>.']
 ];
 const rail = $('#rail');
 rail.innerHTML = road.map(([y, t, d]) => `<article class="card"><div class="y">${y}</div><h3>${t}</h3><p>${d}</p></article>`).join('');
