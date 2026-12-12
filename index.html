@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Avery Le</title>
-<meta name="claude:search" content="A personal portfolio website for an AI engineer in a dark oxblood-red editorial style, with black-and-white photos in a red film strip, with calligraphic script headings and cream type. It opens on a reeded-glass hero whose glow follows the cursor and whose letters scatter on scroll, then a desk of objects you can drag and click to learn what the engineer brings to the table, interactive before-and-after results, expandable project list, a timeline carousel and contact links. Also called a personal site, résumé site or editorial portfolio.">
+<meta name="claude:search" content="A personal portfolio website for an AI engineer in a dark oxblood-red editorial style, with black-and-white photos in a red film strip, with calligraphic script headings and cream type. It opens on a reeded-glass hero whose glow follows the cursor and whose letters scatter on scroll, then a desk of objects you can drag and click, interactive before-and-after results, an expandable project list, a film-strip timeline, a draggable sphere of tool logos and contact links. Also called a personal site, résumé site or editorial portfolio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Hanken+Grotesk:wght@400;500;600&family=Caveat+Brush&display=swap" rel="stylesheet">
@@ -137,21 +137,22 @@ background-size:0 0,100% 12px,100% 12px;background-position:0 0,0 11px,0 calc(10
 .card p{margin:0;font-size:15px;color:#d9cfc2;line-height:1.45}
 
 /* skills */
-.skills{overflow:hidden}
-.skills .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(30px,5vw,70px);align-items:center}
-@media(max-width:860px){.skills .wrap{grid-template-columns:minmax(0,1fr)}}
-.notes{position:relative;height:400px;max-width:380px;width:100%;justify-self:center}
-.note{font-family:inherit;position:absolute;inset:30px 10px 0;background:#f3ead9;color:#8f1c28;border:0;padding:44px 30px 26px;text-align:left;cursor:pointer;box-shadow:0 14px 30px rgba(0,0,0,.4);transition:transform .5s cubic-bezier(.6,0,.2,1)}
-.note::before{content:"";position:absolute;left:50%;top:-14px;width:110px;height:30px;transform:translateX(-50%) rotate(-3deg);background:rgba(200,190,175,.75)}
-.note h3{font-family:"Caveat Brush",cursive;font-size:48px;line-height:1}
-.note small{display:block;font-family:"Caveat Brush",cursive;font-size:24px;color:#6b1c24;margin-bottom:14px}
-.note ul{margin:0;padding:0;list-style:none;font-size:17px;color:#3a1216;line-height:1.7}
-.note .nx{position:absolute;right:20px;bottom:14px;font-size:14px;color:#8f6a64}
-.skills .cloud{margin-top:28px;font-family:"Cormorant Garamond",serif;font-size:clamp(26px,3.2vw,42px);line-height:1.25}
-.skills .cloud span{transition:color .2s;cursor:default}
-.skills .cloud span:hover{color:var(--crim);font-style:italic}
-.skills .cloud i{font-style:normal;color:var(--red);margin:0 .25em}
-.skills .grp{display:flex;flex-wrap:wrap;gap:8px 40px;margin-top:40px;color:var(--rose);font-size:16px}
+.skills{overflow:hidden;background:radial-gradient(70% 60% at 50% 55%,#4a0d16 0%,var(--bg) 70%)}
+.sk-top{display:flex;justify-content:space-between;align-items:end;gap:20px 40px;flex-wrap:wrap}
+.sk-top .lead{max-width:38ch;margin:0}
+.orb{position:relative;height:min(660px,118vw);max-width:980px;margin:16px auto 0;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;
+-webkit-mask-image:radial-gradient(closest-side,#000 72%,transparent 100%);mask-image:radial-gradient(closest-side,#000 72%,transparent 100%)}
+.orb.grab{cursor:grabbing}
+.orb::before{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,rgba(194,40,58,.45),rgba(194,40,58,0) 65%)}
+.tile{position:absolute;left:50%;top:50%;width:var(--t);height:var(--t);margin:calc(var(--t)/-2) 0 0 calc(var(--t)/-2);border-radius:24%;display:grid;place-items:center;background:linear-gradient(150deg,#fffaf3 0%,#efe5d5 60%,#dccfba 100%);box-shadow:0 12px 26px rgba(10,1,3,.45),inset 0 1px 0 #fff;will-change:transform,opacity}
+.tile img{width:58%;height:58%;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+.tile b{font-weight:600;font-size:max(10px,calc(var(--t)*.17));line-height:1.1;text-align:center;padding:0 8%}
+.tile.t{background:linear-gradient(150deg,#b8283a,#7e1422 60%,#5a0c16);color:#f6ead8;box-shadow:0 12px 26px rgba(10,1,3,.45),inset 0 1px 0 rgba(255,255,255,.3)}
+.tile.aws{background:linear-gradient(150deg,#34465c,#1f2a38 60%,#151d27);color:#ff9f1c;box-shadow:0 12px 26px rgba(10,1,3,.45),inset 0 1px 0 rgba(255,255,255,.2)}
+.tile.ls{background:linear-gradient(150deg,#2f6462,#1c3c3c 60%,#122828);color:#e4f3ef;box-shadow:0 12px 26px rgba(10,1,3,.45),inset 0 1px 0 rgba(255,255,255,.2)}
+.tip{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);font-family:"Pinyon Script",cursive;font-size:38px;color:var(--cream);pointer-events:none;z-index:500;white-space:nowrap;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skills .grp{display:flex;flex-wrap:wrap;gap:8px 40px;margin-top:20px;color:var(--rose);font-size:16px;justify-content:center;text-align:center}
 .skills .grp b{color:var(--cream);font-weight:600;display:block}
 
 /* contact */
@@ -288,16 +289,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 
 <section class="band skills" id="skills">
   <div class="wrap">
-    <div>
+    <div class="sk-top">
       <h2 class="big serif"><em>What I work with</em></h2>
-      <div class="cloud" id="cloud"></div>
-      <div class="grp">
-        <div><b>B.S. Computer Science, Minor in Mathematics</b>Western Washington University, 03/2024</div>
-        <div><b>International Achievement Award</b>2022–2024</div>
-        <div><b>AWS Machine Learning Scholarship</b>06/2021</div>
-      </div>
+      <p class="lead">Hover over the sphere or drag it around. Python sits at the center, with the AI and cloud tools I use every day around it.</p>
     </div>
-    <div class="notes" id="notes" aria-label="Skill notes, click to shuffle"></div>
+    <div class="orb" id="orb" data-cur="drag" aria-hidden="true"><div class="tip" id="tip">Python</div></div>
+    <ul class="sr" id="skList"></ul>
+    <div class="grp">
+      <div><b>B.S. Computer Science, Minor in Mathematics</b>Western Washington University, 03/2024</div>
+      <div><b>International Achievement Award</b>2022–2024</div>
+      <div><b>AWS Machine Learning Scholarship</b>06/2021</div>
+    </div>
   </div>
 </section>
 
@@ -481,28 +483,104 @@ $('#prev').addEventListener('click', () => slide(-1));
 $('#next').addEventListener('click', () => slide(1));
 rail.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); slide(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); slide(-1); } });
 
-/* ---------- skills ---------- */
-const skills = ['Python','LangGraph','LangSmith','RAG','LLM evals','Prompt engineering','PyTorch','SQL','AWS','Lambda','ECS','Textract','CDK','Docker','Redis','DynamoDB','GitLab CI/CD','Java','C/C++','Swift','Bash','REST APIs'];
-$('#cloud').innerHTML = skills.map(s => `<span>${s}</span>`).join(' <i>·</i> ');
-
-const notes = [
-  ['skills', 'my abilities', ['LangGraph agents', 'RAG and prompt engineering', 'LLM evals with LangSmith', 'PyTorch experiments']],
-  ['tools', 'what I build with', ['AWS: ECS, Lambda, S3, Textract, IAM', 'CDK and GitLab CI/CD', 'Docker and Redis', 'DynamoDB, REST APIs']],
-  ['languages', 'what I speak', ['Python', 'SQL', 'Java and C/C++', 'Swift and Bash']]
+/* ---------- skills orb ---------- */
+const tools = [
+  ['Python', 'python'],
+  ['Claude', 'claude'], ['LangChain', 'langchain'], ['AWS', 'amazonwebservices'], ['PyTorch', 'pytorch'], ['Docker', 'docker'], ['LangGraph', 'langgraph'],
+  ['Postman', 'postman'], ['Redis', 'redis'], ['Git', 'git'], ['GitLab CI/CD', 'gitlab'], ['DynamoDB', 'dynamodb'], ['Java', 'java'],
+  ['C++', 'cplusplus'], ['Swift', 'swift'], ['Bash', 'bash'], ['GitHub', 'github'], ['C', 'c'], ['SQL', '', 't'],
+  ['LangSmith', '', 'ls'], ['Lambda', '', 'aws'], ['RAG', '', 't'], ['S3', '', 'aws'], ['LLM evals', '', 't'], ['ECS', '', 'aws'],
+  ['Prompt engineering', '', 't'], ['Textract', '', 'aws'], ['REST APIs', '', 't'], ['CDK', '', 'aws'], ['IAM', '', 'aws'], ['MemoryDB', '', 'aws']
 ];
-const nb = $('#notes');
-nb.innerHTML = notes.map(([h, s2, xs]) => `<button class="note" type="button" data-cur="shuffle"><h3>${h}</h3><small>${s2}</small><ul>${xs.map(x => `<li>${x}</li>`).join('')}</ul><span class="nx">tap to shuffle</span></button>`).join('');
-let order = [0, 1, 2];
-const lay = () => [...nb.children].forEach((n, i) => {
-  const pos = order.indexOf(i);
-  n.style.zIndex = 3 - pos;
-  n.style.transform = `rotate(${[-2, 4, -6][pos]}deg) translate(${pos * 10}px,${pos * 8}px)`;
+$('#skList').innerHTML = tools.map(t => `<li>${t[0]}</li>`).join('');
+const orb = $('#orb'), tip = $('#tip');
+const dirs = [[1, 0], [1, -1], [0, -1], [-1, 0], [-1, 1], [0, 1]];
+const ringOf = k => {
+  if (!k) return [[0, 0]];
+  const out = []; let q = dirs[4][0] * k, r = dirs[4][1] * k;
+  for (let i = 0; i < 6; i++) for (let j = 0; j < k; j++) { out.push([q, r]); q += dirs[i][0]; r += dirs[i][1]; }
+  return out;
+};
+const RINGS = 5;
+const slots = [];
+for (let k = 0; k <= RINGS; k++) slots.push(...ringOf(k));
+// unique tools fill the inner rings by importance; outer rings repeat the rest in a scattered order
+const hexD = (a, b) => (Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[0] + a[1] - b[0] - b[1])) / 2;
+const fill = [], used = tools.map(() => 0);
+slots.forEach((sl, i) => {
+  if (i < tools.length) { fill.push(i); used[i]++; return; }
+  const near = new Set(fill.filter((_, j) => hexD(slots[j], sl) <= 2));
+  let pick = -1;
+  for (let c = 1; c < tools.length; c++) if (!near.has(c) && (pick < 0 || used[c] < used[pick])) pick = c;
+  fill.push(pick); used[pick]++;
 });
-nb.addEventListener('click', e => {
-  if (!e.target.closest('.note')) return;
-  order.push(order.shift()); lay();
+fill.forEach((v, i) => fill[i] = tools[v]);
+const tiles = fill.map((t, i) => {
+  const el = document.createElement('div');
+  el.className = 'tile' + (t[2] ? ' ' + t[2] : '');
+  el.innerHTML = t[1] ? `<img src="img/logos/${t[1]}.svg" alt="" draggable="false">` : `<b>${t[0]}</b>`;
+  orb.appendChild(el);
+  const [q, r] = slots[i];
+  return {el, name: t[0], hx: Math.sqrt(3) * (q + r / 2), hy: 1.5 * r, x: 0, y: 0, s: 1};
 });
-lay();
+let T = 90, oW = 0, oH = 0, panX = 0, panY = 0, ptX = 0, ptY = 0, over = false, dragging = false, dsx = 0, dsy = 0, dpx = 0, dpy = 0, hx = -1e4, hy = -1e4;
+let SP = 80;
+const orbSize = () => {
+  oW = orb.clientWidth; oH = orb.clientHeight;
+  SP = Math.min(oW, oH) * .48 * Math.PI / 2 / (RINGS + .7) * 1.05;
+  T = SP * .88;
+  orb.style.setProperty('--t', T + 'px');
+};
+const drawOrb = () => {
+  const g = SP / Math.sqrt(3), maxD = (RINGS + .7) * SP, R = Math.min(oW, oH) * .48;
+  let best = null, bd = 1e9;
+  tiles.forEach(o => {
+    const px = o.hx * g + panX, py = o.hy * g + panY, d = Math.hypot(px, py);
+    const th = Math.min(d / maxD, 1) * Math.PI / 2, pd = R * Math.sin(th), c = Math.cos(th);
+    const k = d ? pd / d : 0;
+    o.x = px * k; o.y = py * k;
+    let sc = .2 + .8 * c;
+    const hd = Math.hypot(o.x - hx, o.y - hy);
+    if (hd < T * .55 * sc) { if (hd < bd) { bd = hd; best = o; } }
+    if (hx > -1e3) sc *= 1 + .45 * Math.max(0, 1 - hd / (T * 1.8));
+    o.s = sc;
+    o.el.style.transform = `translate(${o.x.toFixed(1)}px,${o.y.toFixed(1)}px) scale(${sc.toFixed(3)})`;
+    o.el.style.opacity = c < .05 ? 0 : Math.min(1, c * 1.6).toFixed(2);
+    o.el.style.zIndex = Math.round(sc * 100);
+  });
+  const centerTile = tiles.reduce((a, b) => (Math.hypot(b.x, b.y) < Math.hypot(a.x, a.y) ? b : a));
+  tip.textContent = (best || centerTile).name;
+};
+orb.addEventListener('pointermove', e => {
+  const r = orb.getBoundingClientRect();
+  hx = e.clientX - r.left - oW / 2; hy = e.clientY - r.top - oH / 2; over = true;
+  if (dragging) { ptX = dpx + (e.clientX - dsx); ptY = dpy + (e.clientY - dsy); }
+  else if (fine) { ptX = -hx * .45; ptY = -hy * .45; }
+});
+orb.addEventListener('pointerleave', () => { over = false; hx = hy = -1e4; });
+orb.addEventListener('pointerdown', e => {
+  dragging = true; orb.classList.add('grab'); dsx = e.clientX; dsy = e.clientY; dpx = panX; dpy = panY;
+  if (e.pointerType === 'mouse') orb.setPointerCapture(e.pointerId);
+});
+const endDrag = () => { dragging = false; orb.classList.remove('grab'); };
+orb.addEventListener('pointerup', endDrag);
+orb.addEventListener('pointercancel', endDrag);
+let orbOn = false;
+const orbObs = new IntersectionObserver(es => { orbOn = es[0].isIntersecting; });
+orbObs.observe(orb);
+const orbLoop = t => {
+  if (orbOn) {
+    if (!over && !dragging) { ptX = Math.sin(t * .00035) * SP * .45; ptY = Math.cos(t * .00027) * SP * .3; }
+    const lim = SP * 2.6;
+    ptX = Math.max(-lim, Math.min(lim, ptX)); ptY = Math.max(-lim, Math.min(lim, ptY));
+    panX += (ptX - panX) * .08; panY += (ptY - panY) * .08;
+    drawOrb();
+  }
+  requestAnimationFrame(orbLoop);
+};
+orbSize(); drawOrb();
+addEventListener('resize', () => { orbSize(); drawOrb(); });
+if (!still) requestAnimationFrame(orbLoop);
 
 /* ---------- copy ---------- */
 const copy = $('#copy');
