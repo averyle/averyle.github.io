@@ -4,444 +4,642 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Avery Le</title>
-<meta name="claude:search" content="A personal portfolio website for an AI engineer, styled like a mid-century modern poster. It opens on an illustrated scene of a walnut television console on hairpin legs under a burnt-orange sun, with parallax hills and atomic starbursts. Visitors scroll through key results, work history, a timeline, skills and contact links. Also called a personal site, résumé site or retro portfolio.">
+<meta name="claude:search" content="A personal portfolio website for an AI engineer in a dark oxblood-red editorial style, with black-and-white photos in a red film strip, with calligraphic script headings and cream type. It opens on a reeded-glass hero whose glow follows the cursor and whose letters scatter on scroll, then a desk of objects you can drag and click to learn what the engineer brings to the table, interactive before-and-after results, expandable project list, a timeline carousel and contact links. Also called a personal site, résumé site or editorial portfolio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Hanken+Grotesk:wght@400;500;600&family=Caveat+Brush&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;
---sky:#bcd8da;--orange:#d9632b;--mustard:#e3a92f;--sage:#a8b796;--sage-d:#6f8063;--burg:#6d1f2c;--walnut:#5a3520;--walnut-d:#3d2314;--gold:#e8bf5a;--paper:#f2e6d0;--ink:#2a1b12;--teal:#2f6b6a}
+:root{color-scheme:dark;--bg:#2a060b;--deep:#170306;--red:#7e1422;--crim:#c2283a;--cream:#efe4d2;--rose:#d9b8ad;--mute:#b9938b;--ink:#260a0e}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--sky);color:var(--ink);font:17px/1.6 Jost,"Futura","Century Gothic",system-ui,sans-serif;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--cream);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 a{color:inherit}
-h1,h2,h3{margin:0;line-height:1.05;font-weight:400}
-h2{font-family:Shrikhand,Georgia,serif;font-size:clamp(34px,5vw,52px)}
-h3{font-weight:600;font-size:20px;line-height:1.25}
+h1,h2,h3{margin:0;font-weight:400;line-height:1.05}
 p{margin:0 0 1em;max-width:62ch}
-.band{position:relative;padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.script{font-family:"Pinyon Script",cursive;font-weight:400}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+.band{position:relative;padding-block:clamp(64px,9vw,130px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto;position:relative}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--ink);background:var(--ink);color:var(--paper);transition:transform .2s}
-.btn.alt{background:transparent;color:var(--ink)}
-.btn:hover{transform:translateY(-2px) rotate(-1deg)}
-:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid rgba(239,228,210,.45);background:rgba(239,228,210,.08);color:var(--cream);font:500 16px "Hanken Grotesk",sans-serif;text-decoration:none;cursor:pointer;transition:background .25s,color .25s}
+.pill:hover,.pill[aria-pressed=true]{background:var(--cream);color:var(--ink)}
+:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+h2.big{font-size:clamp(56px,9vw,120px);line-height:.95}
+.lead{font-size:clamp(18px,1.7vw,20px);color:var(--rose)}
 
 /* nav */
-nav{position:sticky;top:0;z-index:20;background:var(--sky);border-bottom:2px solid var(--ink)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding-inline:max(5vw,16px);max-width:none}
-nav .logo{font-family:Shrikhand,Georgia,serif;font-size:24px;text-decoration:none}
-nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
-nav ul a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;font-weight:500;border-radius:999px}
-nav ul a:hover{background:var(--paper)}
-@media(max-width:560px){nav ul li:not(:last-child){display:none}}
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:40;display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(239,228,210,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);max-width:calc(100% - 24px)}
+nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;min-height:40px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;white-space:nowrap;transition:background .2s,color .2s}
+nav a:hover{background:var(--red);color:var(--cream)}
+@media(max-width:480px){nav a{padding:0 11px;font-size:14px}}
 
 /* hero */
-.hero{overflow:hidden;padding-bottom:0}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;padding-bottom:clamp(90px,12vw,170px)}
-.hero h1{font-family:Shrikhand,Georgia,serif;font-size:clamp(64px,11vw,148px);color:var(--burg);margin:.05em 0 .15em;letter-spacing:-.01em}
-.hero .kick{font-weight:600;font-size:19px;color:var(--teal)}
-.hero .lede{font-size:clamp(18px,1.8vw,21px)}
-.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
-.scene{position:relative;width:100%;aspect-ratio:1/1;max-width:600px;justify-self:center}
-.scene svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.chan{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);z-index:3;font:600 15px Jost,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:var(--mustard);color:var(--ink);cursor:pointer}
-.chan:hover{background:var(--gold)}
-.hills{position:absolute;left:-2%;width:104%;bottom:0;pointer-events:none}
-.hills svg{display:block;width:100%;height:clamp(110px,16vw,220px)}
-@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.scene{max-width:440px}}
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;background:var(--deep);padding:110px max(5vw,16px) 90px}
+#glass{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .in{position:relative;text-align:center;text-shadow:0 2px 30px rgba(20,2,5,.55)}
+.hero .hi{font-size:clamp(17px,2vw,22px);color:var(--rose);margin-bottom:6px}
+#name{position:relative;font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:clamp(84px,17vw,230px);line-height:.9;white-space:nowrap;user-select:none}
+#name .l{display:inline-block;will-change:transform}
+#name .s{font-family:"Pinyon Script",cursive;font-size:1.05em;margin-left:.06em}
+.hero .tag{margin:22px auto 30px;font-size:clamp(16px,1.6vw,19px);color:var(--cream);max-width:40ch}
+.hero .foot{position:absolute;left:max(5vw,16px);right:max(5vw,16px);bottom:24px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:15px;color:var(--rose)}
 
-.spin{transform-box:fill-box;transform-origin:center;animation:spin 24s linear infinite}
-.bob{animation:bob 6s ease-in-out infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes bob{50%{transform:translateY(-10px)}}
-.edge{stroke-dasharray:6 6;animation:flow 1.4s linear infinite}
-@keyframes flow{to{stroke-dashoffset:-24}}
-.node{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-in-out infinite}
-@keyframes pulse{50%{transform:scale(1.18)}}
+/* desk */
+.desk-band{background:radial-gradient(120% 90% at 50% 40%,#3d0a12 0%,var(--bg) 60%,#1d0407 100%)}
+.desk{position:relative;height:820px;max-width:1240px;margin:0 auto}
+.blob{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:min(640px,58%);aspect-ratio:620/380;z-index:1}
+.blob svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.blob .txt{position:absolute;inset:12% 16%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--ink)}
+.blob h3{font-family:"Pinyon Script",cursive;font-size:clamp(40px,4.6vw,66px);line-height:1}
+.blob h3 small{display:block;font-family:"Cormorant Garamond",serif;font-size:.55em;line-height:1.2}
+.blob p{font-size:16px;margin:12px 0 0;color:#4a1a1f;max-width:40ch}
+.obj{font-family:inherit;position:absolute;width:170px;height:170px;transform:translate(-50%,-50%) rotate(var(--r,0deg));background:none;border:0;padding:0;cursor:grab;z-index:2;touch-action:none;transition:scale .25s}
+.obj:hover{scale:1.05}
+.obj.drag{cursor:grabbing;z-index:5;scale:1.08;transition:none}
+.obj[aria-pressed=true] .ring{opacity:1}
+.obj svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.obj .ring{opacity:.0;transition:opacity .3s}
+.obj .cap{font-family:"Pinyon Script",cursive;font-size:21px;fill:var(--rose)}
+.obj .lbl{display:none}
+.tidy{position:absolute;right:0;bottom:0;z-index:3}
+.hint{position:absolute;left:0;bottom:12px;color:var(--mute);font-size:15px;margin:0}
+@media(max-width:899px){
+  .desk{height:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .blob{position:relative;left:auto;top:auto;transform:none;width:100%;grid-column:1/-1;margin-bottom:12px}
+  .blob{aspect-ratio:auto;min-height:340px}
+  .blob .txt{inset:14% 11%}
+  .blob p{font-size:15px}
+  .obj{position:relative;left:auto!important;top:auto!important;transform:none;width:100%;height:auto;aspect-ratio:1;touch-action:auto;cursor:pointer}
+  .obj .capsvg{display:none}
+  .obj .lbl{display:block;position:absolute;left:0;right:0;bottom:-4px;text-align:center;font-size:14px;color:var(--rose)}
+  .tidy,.hint{display:none}
+}
 
-/* wood */
-.wood{background-color:var(--walnut);background-image:
-repeating-linear-gradient(92deg,rgba(0,0,0,.0) 0 18px,rgba(0,0,0,.09) 18px 21px,rgba(0,0,0,0) 21px 47px,rgba(255,220,170,.06) 47px 49px),
-repeating-linear-gradient(88deg,rgba(0,0,0,0) 0 63px,rgba(0,0,0,.12) 63px 66px,rgba(0,0,0,0) 66px 131px);color:var(--paper)}
+/* about */
+.about{overflow:hidden}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,90px);align-items:center}
+.about h2{font-family:"Pinyon Script",cursive;font-size:clamp(72px,10vw,140px);margin-bottom:20px}
+.about p{font-size:clamp(17px,1.5vw,19px)}
+.frame{justify-self:center;width:min(520px,100%);position:relative;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(-3deg);transition:transform .2s ease-out}
+.film{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:34px 12px;background-color:#a3202a;box-shadow:0 20px 40px rgba(0,0,0,.45);
+background-image:repeating-linear-gradient(90deg,transparent 0 10px,#efe4d2 10px 22px,transparent 22px 32px),repeating-linear-gradient(90deg,transparent 0 10px,#efe4d2 10px 22px,transparent 22px 32px);
+background-size:100% 11px,100% 11px;background-position:0 11px,0 calc(100% - 11px);background-repeat:repeat-x}
+.film{align-items:start}
+.film img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;filter:grayscale(1) contrast(1.35) brightness(1.05);transition:filter .4s}
+.film img:hover{filter:grayscale(0) contrast(1)}
+.tape{position:relative;margin:-14px auto 0;width:max-content;max-width:90%;padding:6px 34px 8px;background:#8e1a22;color:#f3ead9;font:40px/1 "Caveat Brush",cursive;transform:rotate(2deg);box-shadow:0 6px 14px rgba(0,0,0,.35)}
+@media(max-width:820px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
 
-/* numbers */
-.nums h2{color:var(--gold);max-width:16ch}
-.nums .intro{margin:18px 0 40px;font-size:19px;color:#ead9bd}
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px}
-.fig{background:rgba(30,15,6,.42);border:2px solid rgba(232,191,90,.4);border-radius:28px 28px 28px 6px;padding:24px}
-.fig b{display:block;font-family:Shrikhand,Georgia,serif;font-weight:400;font-size:clamp(40px,5vw,58px);line-height:1;color:var(--gold);margin-bottom:10px}
-.fig p{margin:0;color:#ead9bd}
-.fig.wide{grid-column:1/-1}
-.bars{display:grid;gap:12px;margin-top:16px}
-.bar{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;align-items:center;font-size:15px}
-.bar i{display:block;height:26px;border-radius:999px;background:var(--orange);min-width:6px}
-.bar i.g{background:var(--sage)}
-.bar span em{font-style:normal;color:var(--gold);font-weight:600}
+/* results */
+.results{background:var(--deep)}
+.results h2{margin-bottom:18px}
+.switch{display:flex;gap:8px;margin:34px 0 26px;flex-wrap:wrap}
+.meters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.meter{border:1px solid rgba(239,228,210,.22);border-radius:28px;padding:clamp(22px,3vw,34px);background:rgba(126,20,34,.18)}
+.meter .k{color:var(--rose);font-size:16px}
+.meter .v{font-family:"Cormorant Garamond",serif;font-size:clamp(64px,8vw,104px);line-height:1;margin:8px 0 6px}
+.meter .why{font-size:15px;color:var(--mute);margin:0}
+.track{position:relative;height:14px;border-radius:999px;background:rgba(239,228,210,.12);margin:18px 0 14px;overflow:hidden}
+.track i{position:absolute;top:0;bottom:0;border-radius:999px;background:var(--crim);transition:left .7s cubic-bezier(.6,0,.2,1),width .7s cubic-bezier(.6,0,.2,1)}
+.mini{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:30px;color:var(--rose)}
+.mini b{display:block;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:44px;line-height:1.1;color:var(--cream)}
 
-/* work */
-.work{background:var(--sage)}
-.work h2{color:var(--burg)}
-.jobs{display:grid;gap:22px;margin-top:36px}
-.job{background:var(--paper);border:2px solid var(--ink);border-radius:32px;padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:24px}
-.job .when{font-weight:600;color:var(--teal)}
-.job .org{font-style:italic}
-.job h3{font-size:24px;margin-bottom:6px}
-.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}
-.groups h4{margin:0 0 6px;font-size:16px;color:var(--burg)}
-.groups ul{margin:0;padding-left:1.1em;font-size:16px}
-.groups li{margin-bottom:6px}
-@media(max-width:760px){.job{grid-template-columns:minmax(0,1fr)}}
+/* work list */
+.work h2{margin-bottom:12px}
+.roles{display:flex;flex-wrap:wrap;gap:8px 36px;color:var(--rose);margin-bottom:36px}
+.roles b{color:var(--cream);font-weight:600}
+details{border-top:1px solid rgba(239,228,210,.25);position:relative}
+details:last-of-type{border-bottom:1px solid rgba(239,228,210,.25)}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:22px 4px;position:relative;z-index:0}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";position:absolute;inset:0;background:var(--red);transform:scaleY(0);transform-origin:bottom;transition:transform .35s cubic-bezier(.6,0,.2,1);z-index:-1}
+summary:hover::before,details[open] summary::before{transform:scaleY(1)}
+summary .t{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(28px,3.6vw,44px);line-height:1.1}
+summary .tg{font-size:15px;color:var(--rose);text-align:right}
+summary .pm{display:inline-block;margin-left:14px;transition:transform .3s;font-style:normal}
+details[open] .pm{transform:rotate(45deg)}
+details .body{padding:6px 4px 26px;max-width:70ch;color:var(--rose)}
+@media(max-width:600px){summary{grid-template-columns:minmax(0,1fr)}summary .tg{text-align:left}}
 
 /* story */
-.story{background:var(--burg);color:#f3e2d6;overflow:hidden}
-.story h2{color:var(--sage);max-width:15ch}
-.story .intro{font-size:19px;margin-top:18px}
-.tl{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:0;position:relative}
-.tl::before{content:"";position:absolute;left:5.6em;top:8px;bottom:8px;width:3px;background:rgba(168,183,150,.5)}
-.tl li{display:grid;grid-template-columns:5em minmax(0,1fr);gap:1.6em;padding:14px 0;position:relative}
-.tl li::after{content:"";position:absolute;left:calc(5.6em - 7px);top:22px;width:17px;height:17px;border-radius:50%;background:var(--mustard);border:3px solid var(--burg)}
-.tl .y{font-family:Shrikhand,Georgia,serif;color:var(--mustard);font-size:20px;text-align:right}
-.tl h3{color:#fff}
-.tl p{margin:4px 0 0;font-size:16px;color:#e6cfc4}
-.float{position:absolute;pointer-events:none}
+.story{background:radial-gradient(90% 120% at 0% 0%,#4a0d16 0%,var(--bg) 55%)}
+.story .top{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.story .ctrl{display:flex;gap:8px}
+.strip{margin-top:36px;background:#a3202a;padding:34px 0;transform:rotate(-1.2deg);box-shadow:0 18px 40px rgba(0,0,0,.4);
+background-image:radial-gradient(circle at 50% 50%,var(--bg) 0 0),repeating-linear-gradient(90deg,transparent 0 14px,#efe4d2 14px 30px,transparent 30px 44px),repeating-linear-gradient(90deg,transparent 0 14px,#efe4d2 14px 30px,transparent 30px 44px);
+background-size:0 0,100% 12px,100% 12px;background-position:0 0,0 11px,0 calc(100% - 11px);background-repeat:no-repeat,repeat-x,repeat-x}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:min(300px,78%);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 14px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.card{scroll-snap-align:center;aspect-ratio:4/3.4;background:radial-gradient(120% 90% at 30% 20%,#55504c 0%,#1d1a19 70%,#0d0b0b 100%);color:var(--cream);padding:22px;display:flex;flex-direction:column;filter:none;transition:transform .3s}
+.card:hover{transform:scale(1.03)}
+.card .y{font-family:"Pinyon Script",cursive;font-size:58px;line-height:1;color:#f1e6d4}
+.card h3{font-family:"Caveat Brush",cursive;font-size:30px;margin:auto 0 4px;color:#f08a8f}
+.card p{margin:0;font-size:15px;color:#d9cfc2;line-height:1.45}
 
 /* skills */
-.skills{background:var(--sky)}
-.skills h2{color:var(--orange)}
-.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px;margin-top:36px}
-.sk h3{margin-bottom:12px}
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chips span{padding:8px 16px;border-radius:999px;border:2px solid var(--ink);background:var(--paper);font-weight:500;font-size:16px;transition:transform .2s,background .2s}
-.chips span:hover{background:var(--orange);color:#fff;transform:rotate(-4deg) scale(1.06)}
-.edu{margin-top:40px;display:flex;flex-wrap:wrap;gap:16px 40px;padding-top:24px;border-top:2px solid var(--ink)}
-.edu b{display:block}
-.marquee{background:var(--mustard);border-block:2px solid var(--ink);overflow:hidden;white-space:nowrap;font-family:Shrikhand,Georgia,serif;font-size:clamp(22px,3vw,32px);padding:10px 0}
-.marquee div{display:inline-block;animation:mq 30s linear infinite}
-.marquee span{margin:0 .6em}
-.marquee span:nth-child(odd){color:var(--burg)}
-@keyframes mq{to{transform:translateX(-50%)}}
+.skills{overflow:hidden}
+.skills .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(30px,5vw,70px);align-items:center}
+@media(max-width:860px){.skills .wrap{grid-template-columns:minmax(0,1fr)}}
+.notes{position:relative;height:400px;max-width:380px;width:100%;justify-self:center}
+.note{font-family:inherit;position:absolute;inset:30px 10px 0;background:#f3ead9;color:#8f1c28;border:0;padding:44px 30px 26px;text-align:left;cursor:pointer;box-shadow:0 14px 30px rgba(0,0,0,.4);transition:transform .5s cubic-bezier(.6,0,.2,1)}
+.note::before{content:"";position:absolute;left:50%;top:-14px;width:110px;height:30px;transform:translateX(-50%) rotate(-3deg);background:rgba(200,190,175,.75)}
+.note h3{font-family:"Caveat Brush",cursive;font-size:48px;line-height:1}
+.note small{display:block;font-family:"Caveat Brush",cursive;font-size:24px;color:#6b1c24;margin-bottom:14px}
+.note ul{margin:0;padding:0;list-style:none;font-size:17px;color:#3a1216;line-height:1.7}
+.note .nx{position:absolute;right:20px;bottom:14px;font-size:14px;color:#8f6a64}
+.skills .cloud{margin-top:28px;font-family:"Cormorant Garamond",serif;font-size:clamp(26px,3.2vw,42px);line-height:1.25}
+.skills .cloud span{transition:color .2s;cursor:default}
+.skills .cloud span:hover{color:var(--crim);font-style:italic}
+.skills .cloud i{font-style:normal;color:var(--red);margin:0 .25em}
+.skills .grp{display:flex;flex-wrap:wrap;gap:8px 40px;margin-top:40px;color:var(--rose);font-size:16px}
+.skills .grp b{color:var(--cream);font-weight:600;display:block}
 
 /* contact */
-.contact{background:var(--orange);color:var(--ink);overflow:hidden}
-.contact h2{font-size:clamp(40px,7vw,88px);max-width:12ch;color:var(--paper);text-shadow:4px 4px 0 var(--burg)}
-.contact .intro{font-size:20px;margin:22px 0 28px}
-.links{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.mail{font-weight:600;font-size:clamp(18px,2.4vw,24px);margin-right:6px;overflow-wrap:anywhere}
-#copy{cursor:pointer;font:inherit;font-weight:600}
-footer{padding:22px max(5vw,16px);font-size:15px}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.contact{background:radial-gradient(80% 100% at 80% 100%,var(--crim) 0%,var(--red) 35%,var(--deep) 85%);text-align:center;overflow:hidden}
+.contact h2{font-family:"Pinyon Script",cursive;font-size:clamp(90px,16vw,220px);line-height:.95}
+.contact p{margin:18px auto 30px;color:var(--rose);font-size:19px}
+.mail{display:block;font-family:"Cormorant Garamond",serif;font-size:clamp(28px,4.4vw,52px);margin-bottom:24px;overflow-wrap:anywhere}
+.links{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+footer{background:var(--deep);padding:22px max(5vw,16px);font-size:15px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* cursor */
+#cur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid var(--cream);border-radius:50%;pointer-events:none;z-index:60;display:none;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:var(--ink);transition:width .25s,height .25s,margin .25s,background .25s}
+#cur.big{width:78px;height:78px;margin:-39px 0 0 -39px;background:var(--cream)}
+#cur span{opacity:0;transition:opacity .2s}
+#cur.big span{opacity:1}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<div id="cur" aria-hidden="true"><span></span></div>
 
-<nav>
-  <div class="wrap">
-    <a class="logo" href="#top">Avery Le</a>
-    <ul>
-      <li><a href="#numbers">Results</a></li>
-      <li><a href="#work">Work</a></li>
-      <li><a href="#story">Story</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#contact">Say hi</a></li>
-    </ul>
-  </div>
+<nav aria-label="Sections">
+  <a href="#desk">About me</a>
+  <a href="#results">Work</a>
+  <a href="#story">Story</a>
+  <a href="#contact">Contact</a>
 </nav>
 
-<header class="band hero" id="top">
-  <div class="wrap">
-    <div>
-      <div class="kick">AI engineer · Seattle, WA</div>
-      <h1>Avery Le</h1>
-      <p class="lede">I build AI agents that do real work: they research, reason and write analyses that people use to make big decisions. On the side I make things, film things, and go after the ideas people tell me are impossible.</p>
-      <div class="cta">
-        <a class="btn" href="#numbers">See what I've built</a>
-        <a class="btn alt" href="#contact">Say hi</a>
-      </div>
-    </div>
-
-    <div class="scene" aria-label="Illustration of a walnut television console on hairpin legs under a burnt-orange sun">
-      <svg viewBox="0 0 600 600" role="img" aria-hidden="true">
-        <defs>
-          <linearGradient id="wd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4a2c"/><stop offset="1" stop-color="#4e2c19"/></linearGradient>
-          <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3c7f7c"/><stop offset="1" stop-color="#1f4a49"/></linearGradient>
-          <pattern id="grain" width="60" height="14" patternUnits="userSpaceOnUse"><path d="M0 7 Q15 3 30 7 T60 7" fill="none" stroke="#3d2314" stroke-opacity=".35" stroke-width="1.4"/></pattern>
-          <clipPath id="sc"><rect x="168" y="268" width="220" height="164" rx="34"/></clipPath>
-        </defs>
-        <!-- sun -->
-        <g data-s="-.12">
-          <circle cx="430" cy="150" r="108" fill="#d9632b"/>
-          <circle cx="430" cy="150" r="108" fill="none" stroke="#2a1b12" stroke-width="3"/>
-          <path d="M340 128 h180 M330 158 h200 M342 188 h176" stroke="#bcd8da" stroke-width="7" opacity=".55"/>
-        </g>
-        <!-- starbursts -->
-        <g data-s=".25"><g class="spin">
-          <path d="M120 70 l6 34 30-16-20 28 34 6-34 6 20 28-30-16-6 34-6-34-30 16 20-28-34-6 34-6-20-28 30 16z" fill="#e3a92f" stroke="#2a1b12" stroke-width="3" stroke-linejoin="round"/>
-        </g></g>
-        <g data-s=".4"><g class="spin" style="animation-duration:16s;animation-direction:reverse">
-          <path d="M548 330 l4 20 18-9-12 16 20 4-20 4 12 16-18-9-4 20-4-20-18 9 12-16-20-4 20-4-12-16 18 9z" fill="#6d1f2c"/>
-        </g></g>
-        <!-- boomerang -->
-        <g data-s=".18" class="bob"><path d="M40 300 q50-60 110-20 q-40-10-70 30 z" fill="#a8b796" stroke="#2a1b12" stroke-width="3" stroke-linejoin="round"/></g>
-        <!-- floor shadow -->
-        <ellipse cx="300" cy="560" rx="220" ry="16" fill="#2a1b12" opacity=".18"/>
-        <!-- hairpin legs -->
-        <g stroke="#2a1b12" stroke-width="5" fill="none" stroke-linecap="round">
-          <path d="M150 470 L130 556 M170 470 L130 556"/>
-          <path d="M450 470 L470 556 M430 470 L470 556"/>
-        </g>
-        <!-- cabinet -->
-        <rect x="110" y="230" width="380" height="248" rx="30" fill="url(#wd)" stroke="#2a1b12" stroke-width="4"/>
-        <rect x="110" y="230" width="380" height="248" rx="30" fill="url(#grain)"/>
-        <path d="M128 246 h344" stroke="#c9875a" stroke-width="3" stroke-linecap="round" opacity=".7"/>
-        <!-- screen -->
-        <rect x="160" y="260" width="236" height="180" rx="40" fill="#2a1b12"/>
-        <g clip-path="url(#sc)">
-          <rect x="168" y="268" width="220" height="164" fill="url(#scr)"/>
-          <!-- channel 0: agent graph -->
-          <g class="ch" id="ch0">
-            <path class="edge" d="M210 310 L278 300 M278 300 L346 330 M210 310 L240 390 M278 300 L300 380 M240 390 L300 380 M346 330 L300 380" stroke="#f2e6d0" stroke-width="3" fill="none"/>
-            <circle class="node" cx="210" cy="310" r="12" fill="#e3a92f"/>
-            <circle class="node" style="animation-delay:.4s" cx="278" cy="300" r="12" fill="#d9632b"/>
-            <circle class="node" style="animation-delay:.8s" cx="346" cy="330" r="12" fill="#a8b796"/>
-            <circle class="node" style="animation-delay:1.2s" cx="240" cy="390" r="12" fill="#f2e6d0"/>
-            <circle class="node" style="animation-delay:1.6s" cx="300" cy="380" r="14" fill="#e8bf5a"/>
-            <text x="278" y="420" text-anchor="middle" fill="#f2e6d0" font-family="Jost,sans-serif" font-size="15" font-weight="600">agents at work</text>
-          </g>
-          <!-- channel 1: cost -->
-          <g class="ch" id="ch1" style="display:none">
-            <text x="278" y="300" text-anchor="middle" fill="#f2e6d0" font-family="Jost,sans-serif" font-size="15" font-weight="600">monthly inference bill</text>
-            <rect x="200" y="314" width="152" height="26" rx="13" fill="#d9632b"/>
-            <text x="194" y="333" text-anchor="end" fill="#f2e6d0" font-family="Jost,sans-serif" font-size="13">before</text>
-            <rect x="200" y="352" width="6" height="26" rx="3" fill="#e8bf5a"/>
-            <text x="194" y="371" text-anchor="end" fill="#f2e6d0" font-family="Jost,sans-serif" font-size="13">after</text>
-            <text x="216" y="371" fill="#e8bf5a" font-family="Shrikhand,serif" font-size="20">$3</text>
-            <text x="346" y="333" text-anchor="end" fill="#2a1b12" font-family="Jost,sans-serif" font-size="14" font-weight="700">$2,000</text>
-          </g>
-          <!-- channel 2: hello -->
-          <g class="ch" id="ch2" style="display:none">
-            <text x="278" y="350" text-anchor="middle" fill="#e3a92f" font-family="Shrikhand,serif" font-size="46">hi there!</text>
-            <text x="278" y="388" text-anchor="middle" fill="#f2e6d0" font-family="Jost,sans-serif" font-size="15">thanks for tuning in</text>
-          </g>
-          <!-- scanlines + glare -->
-          <path d="M168 280 H388 M168 292 H388 M168 304 H388 M168 316 H388 M168 328 H388 M168 340 H388 M168 352 H388 M168 364 H388 M168 376 H388 M168 388 H388 M168 400 H388 M168 412 H388 M168 424 H388" stroke="#000" stroke-opacity=".08" stroke-width="2"/>
-          <path d="M180 286 q30-14 80-10" stroke="#fff" stroke-opacity=".35" stroke-width="6" fill="none" stroke-linecap="round"/>
-        </g>
-        <!-- speaker + knobs -->
-        <rect x="416" y="262" width="54" height="120" rx="14" fill="#3d2314"/>
-        <g stroke="#c9875a" stroke-width="3" stroke-linecap="round" opacity=".8"><path d="M426 280 h34 M426 294 h34 M426 308 h34 M426 322 h34 M426 336 h34 M426 350 h34 M426 364 h34"/></g>
-        <g id="knob"><circle cx="443" cy="414" r="20" fill="#e8bf5a" stroke="#2a1b12" stroke-width="3"/><path d="M443 414 L443 398" stroke="#2a1b12" stroke-width="4" stroke-linecap="round"/></g>
-        <circle cx="443" cy="458" r="9" fill="#e8bf5a" stroke="#2a1b12" stroke-width="3"/>
-        <!-- antenna -->
-        <g stroke="#2a1b12" stroke-width="4" stroke-linecap="round"><path d="M300 230 L238 140 M300 230 L372 132"/></g>
-        <circle cx="238" cy="140" r="8" fill="#d9632b" stroke="#2a1b12" stroke-width="3"/>
-        <circle cx="372" cy="132" r="8" fill="#d9632b" stroke="#2a1b12" stroke-width="3"/>
-        <path d="M270 230 a30 22 0 0 1 60 0z" fill="#3d2314" stroke="#2a1b12" stroke-width="3"/>
-        <!-- plant -->
-        <g data-s=".06">
-          <path d="M70 556 l10-60 h46 l10 60z" fill="#2f6b6a" stroke="#2a1b12" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M103 496 C80 450 60 430 40 420 C70 420 95 440 103 470 C105 430 120 400 150 390 C130 420 115 450 103 496z" fill="#6f8063" stroke="#2a1b12" stroke-width="3" stroke-linejoin="round"/>
-        </g>
-      </svg>
-      <button class="chan" id="chan" type="button">Change the channel</button>
-    </div>
+<header class="hero" id="top">
+  <canvas id="glass" aria-hidden="true"></canvas>
+  <div class="in">
+    <div class="hi serif"><em>welcome to the world of</em></div>
+    <h1 id="name" aria-label="Avery Le"><span class="w">Avery</span><span class="s">Le</span></h1>
+    <p class="tag">AI engineer building agents that research, reason and decide. Creative on the side, and always chasing what people call impossible.</p>
+    <a class="pill" href="#desk" data-cur="explore">Explore my work</a>
   </div>
-
-  <div class="hills" aria-hidden="true">
-    <svg viewBox="0 0 1200 220" preserveAspectRatio="none" data-s=".08" style="position:absolute;bottom:40px"><path d="M0 120 C180 40 320 60 460 110 S760 30 920 80 S1120 60 1200 70 V220 H0z" fill="#a8b796"/></svg>
-    <svg viewBox="0 0 1200 220" preserveAspectRatio="none" data-s=".04" style="position:absolute;bottom:14px"><path d="M0 150 C200 90 380 160 560 130 S900 70 1200 140 V220 H0z" fill="#6f8063"/></svg>
-    <svg viewBox="0 0 1200 220" preserveAspectRatio="none" style="position:relative"><path d="M0 180 C240 140 420 200 640 176 S1000 150 1200 186 V220 H0z" fill="#5a3520"/></svg>
-  </div>
+  <div class="foot"><span>Building AI agents at HorAIzen</span><span>Based in Seattle, WA</span></div>
 </header>
 
-<section class="band nums wood" id="numbers">
+<section class="band desk-band" id="desk">
+  <div class="desk" id="deskArea">
+    <div class="blob">
+      <svg viewBox="0 0 620 380" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M70 196 C46 96 170 34 318 40 C470 46 576 92 580 200 C584 306 478 352 332 344 C190 336 92 296 70 196Z" fill="#12020400" stroke="none" transform="translate(10 18)" style="fill:rgba(10,1,3,.45)"/>
+        <defs><radialGradient id="bg1" cx=".45" cy=".35" r=".8"><stop offset="0" stop-color="#f6eddf"/><stop offset="1" stop-color="#ddcdb6"/></radialGradient></defs>
+        <path d="M70 196 C46 96 170 34 318 40 C470 46 576 92 580 200 C584 306 478 352 332 344 C190 336 92 296 70 196Z" fill="url(#bg1)"/>
+        <path d="M96 186 C84 112 184 64 318 68" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <div class="txt" aria-live="polite">
+        <h3 id="bt">What I Bring<small>to the</small>Table</h3>
+        <p id="bd">Pick something up off the desk to see what it means.</p>
+      </div>
+    </div>
+    <p class="hint">Click an object, or drag it somewhere new.</p>
+    <button class="pill tidy" id="tidy" type="button">Tidy the desk</button>
+  </div>
+</section>
+
+<section class="band about" id="about">
   <div class="wrap">
-    <h2>I make AI agents cheaper, sharper and auditable.</h2>
-    <p class="intro">Since 2024 I've been an AI engineer at HorAIzen, an AI platform that helps real estate investors analyze deals. Some of the results:</p>
-    <div class="figs">
-      <div class="fig wide">
-        <b>$2,000 → $3</b>
-        <p>a month in inference cost. I moved our containerized inference jobs from ECS to Lambda and added a custom warm-up step.</p>
-        <div class="bars" aria-hidden="true">
-          <div class="bar"><span>Before</span><i style="width:100%"></i></div>
-          <div class="bar"><span>After <em>$3</em></span><i class="g" style="width:.15%"></i></div>
-        </div>
+    <div>
+      <h2>About Me</h2>
+      <p>I'm Avery, an AI engineer in Seattle. I build agents that research properties, estimate their value and write the analyses real estate investors use to decide on deals. Then I make sure people can trust them, with evals, consensus checks and math you can audit.</p>
+      <p>I studied computer science and math at Western Washington University and did NSF-funded research on video understanding. Along the way I ran a vlog channel and kept making things on the side.</p>
+      <p>If someone tells me an idea is impossible, that's usually where I start.</p>
+    </div>
+    <div class="frame" id="frame">
+      <div class="film">
+        <img src="img/booth1.jpg" alt="Avery in a red photo booth" width="270" height="360">
+        <img src="img/camera.jpg" alt="Avery taking a photo with a film camera" width="600" height="800">
+        <img src="img/booth2.jpg" alt="Avery looking away in the photo booth" width="270" height="360">
       </div>
-      <div class="fig">
-        <b>7–10 /10</b>
-        <p>comp relevance for ARV estimates, up from 1–5/10, after I rebuilt how the comps agent pulls and ranks market data.</p>
+      <div class="tape">avery le</div>
+    </div>
+  </div>
+</section>
+
+<section class="band results" id="results">
+  <div class="wrap">
+    <h2 class="big serif"><em>Results you can feel</em></h2>
+    <p class="lead">Since 04/2024 I've been an AI engineer at HorAIzen, an AI platform that helps real estate investors analyze deals. Flip between before and after my work:</p>
+    <div class="switch" role="group" aria-label="Compare before and after">
+      <button class="pill" id="sBefore" type="button" aria-pressed="false" data-cur="before">Before</button>
+      <button class="pill" id="sAfter" type="button" aria-pressed="true" data-cur="after">After</button>
+    </div>
+    <div class="meters">
+      <div class="meter">
+        <div class="k">Monthly inference cost</div>
+        <div class="v" id="cost">$3</div>
+        <div class="track"><i id="costBar" style="left:0;width:.4%"></i></div>
+        <p class="why" id="costWhy">Moved containerized inference from ECS to Lambda with a custom warm-up step.</p>
       </div>
-      <div class="fig">
-        <b>1,400+</b>
-        <p>users on the document pipeline I built (S3, Textract OCR, LLM field extraction). It cut processing time in half.</p>
+      <div class="meter">
+        <div class="k">Comp relevance for ARV estimates</div>
+        <div class="v" id="comp">7–10<span style="font-size:.4em">/10</span></div>
+        <div class="track"><i id="compBar" style="left:60%;width:40%"></i></div>
+        <p class="why" id="compWhy">Rebuilt how the comps agent pulls and ranks market data so it favors recent, accurate sales.</p>
       </div>
-      <div class="fig">
-        <b>4</b>
-        <p>engineers I mentor, while scoping features with product and fixing bugs with QA the same day.</p>
-      </div>
+    </div>
+    <div class="mini">
+      <div><b>1,400+</b>users on my document pipeline</div>
+      <div><b>½</b>the processing time</div>
+      <div><b>4</b>engineers mentored</div>
+      <div><b>58%</b>gain in my research</div>
     </div>
   </div>
 </section>
 
 <section class="band work" id="work">
   <div class="wrap">
-    <h2>Where I've worked</h2>
-    <div class="jobs">
-      <article class="job">
-        <div>
-          <h3>AI Engineer</h3>
-          <div class="org">HorAIzen (CAI3P0)</div>
-          <div class="when">04/2024 – now · Remote</div>
-        </div>
-        <div class="groups">
-          <div>
-            <h4>Agents</h4>
-            <ul>
-              <li>LangGraph agents that research properties, estimate value and write the deal analysis investors use to decide.</li>
-              <li>A multi-agent exit-strategy analysis where all the financial math runs in a deterministic engine, so every number can be audited.</li>
-              <li>A custom Redis (AWS MemoryDB) checkpointer so users can chat with agents and edit the reports they generate.</li>
-            </ul>
-          </div>
-          <div>
-            <h4>Making them trustworthy</h4>
-            <ul>
-              <li>LangSmith evals and monitoring that score agent output and show where agents fail in production traces.</li>
-              <li>A multi-model consensus check that validates property comps by combining parallel LLM judgments with deterministic scoring.</li>
-            </ul>
-          </div>
-          <div>
-            <h4>Infrastructure</h4>
-            <ul>
-              <li>Core entities in a 20-entity DynamoDB single-table schema, with GSIs and conditional transactions that keep an append-only offer history consistent.</li>
-              <li>AWS (ECS, Lambda, S3, Textract, Redis, Docker) with CDK and GitLab CI/CD, including IAM, secrets, auth and prompt-injection defenses.</li>
-            </ul>
-          </div>
-        </div>
-      </article>
-      <article class="job">
-        <div>
-          <h3>Research Assistant</h3>
-          <div class="org">Western Washington University, NSF-funded</div>
-          <div class="when">04/2022 – 03/2024 · Bellingham, WA</div>
-        </div>
-        <div class="groups">
-          <div>
-            <h4>Video understanding</h4>
-            <ul>
-              <li>Ran 200+ PyTorch experiments and ablations on latent representations of video, with a 58% improvement on a new timestamp-prediction task.</li>
-              <li>Wrote the video processing, training and evaluation code the team reused.</li>
-              <li>Designed experiments with faculty and checked which results held up across model architectures.</li>
-            </ul>
-          </div>
-        </div>
-      </article>
+    <h2 class="big serif"><em>Things I've built</em></h2>
+    <div class="roles">
+      <span><b>AI Engineer</b>, HorAIzen (CAI3P0) · 04/2024 – now · Remote</span>
+      <span><b>Research Assistant</b>, Western Washington University (NSF-funded) · 04/2022 – 03/2024</span>
     </div>
+    <div id="list"></div>
   </div>
 </section>
 
 <section class="band story" id="story">
-  <svg class="float" data-s="-.2" style="right:6%;top:60px;width:clamp(90px,14vw,180px)" viewBox="0 0 100 100" aria-hidden="true"><g class="spin"><path d="M50 0 l7 36 36-16-24 30 31 0-31 0 24 30-36-16-7 36-7-36-36 16 24-30-31 0 31 0-24-30 36 16z" fill="#e3a92f" opacity=".9"/></g></svg>
-  <svg class="float" data-s=".15" style="right:18%;bottom:80px;width:clamp(70px,9vw,120px)" viewBox="0 0 100 60" aria-hidden="true"><path d="M5 50 q40-60 90-30 q-35-5-60 30z" fill="#a8b796"/></svg>
   <div class="wrap">
-    <h2>I go after the things people call impossible</h2>
-    <p class="intro">I love engineering and I love making things, and I don't think I have to choose. Here's the road so far.</p>
-    <ol class="tl">
-      <li><span class="y">2017</span><div><h3>Won competitions in Vietnam</h3><p>Where the habit of chasing hard things started.</p></div></li>
-      <li><span class="y">2021</span><div><h3>AWS Machine Learning Scholarship</h3><p>Awarded 06/2021, my first serious step into machine learning.</p></div></li>
-      <li><span class="y">2021</span><div><h3>Started a vlog channel</h3><p>Filming, editing and telling stories. The creative side never went away.</p></div></li>
-      <li><span class="y">2022</span><div><h3>NSF-funded research</h3><p>Video understanding research at Western Washington University. International Achievement Award, 2022–2024.</p></div></li>
-      <li><span class="y">2024</span><div><h3>B.S. Computer Science, Minor in Mathematics</h3><p>Graduated from Western Washington University in 03/2024.</p></div></li>
-      <li><span class="y">Now</span><div><h3>Building AI agents at HorAIzen</h3><p>Agents that real estate investors use to make real decisions.</p></div></li>
-    </ol>
+    <div class="top">
+      <h2 class="big script">The road so far</h2>
+      <div class="ctrl">
+        <button class="pill" id="prev" type="button" aria-label="Previous">←</button>
+        <button class="pill" id="next" type="button" aria-label="Next">→</button>
+      </div>
+    </div>
+    <div class="strip"><div class="rail" id="rail" tabindex="0" aria-label="Timeline"></div></div>
   </div>
 </section>
 
-<div class="marquee" aria-hidden="true"><div id="mq"></div></div>
-
 <section class="band skills" id="skills">
   <div class="wrap">
-    <h2>What's in the toolbox</h2>
-    <div class="sk" id="sk"></div>
-    <div class="edu">
-      <div><b>B.S. Computer Science, Minor in Mathematics</b>Western Washington University, 03/2024</div>
-      <div><b>International Achievement Award</b>2022–2024</div>
-      <div><b>AWS Machine Learning Scholarship</b>06/2021</div>
+    <div>
+      <h2 class="big serif"><em>What I work with</em></h2>
+      <div class="cloud" id="cloud"></div>
+      <div class="grp">
+        <div><b>B.S. Computer Science, Minor in Mathematics</b>Western Washington University, 03/2024</div>
+        <div><b>International Achievement Award</b>2022–2024</div>
+        <div><b>AWS Machine Learning Scholarship</b>06/2021</div>
+      </div>
     </div>
+    <div class="notes" id="notes" aria-label="Skill notes, click to shuffle"></div>
   </div>
 </section>
 
 <section class="band contact" id="contact">
-  <svg class="float" data-s="-.15" style="right:-40px;top:-40px;width:clamp(180px,28vw,360px)" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="#e3a92f"/><circle cx="100" cy="100" r="60" fill="#6d1f2c"/></svg>
   <div class="wrap">
-    <h2>Got an impossible idea?</h2>
-    <p class="intro">I'm always up for talking about AI agents, hard problems, or something creative you're dreaming up.</p>
+    <h2>Let's talk</h2>
+    <p>Got an impossible idea, an AI problem, or something creative? I'd love to hear it.</p>
+    <span class="mail">averygnle@gmail.com</span>
     <div class="links">
-      <span class="mail">averygnle@gmail.com</span>
-      <button class="btn" id="copy" type="button">Copy email</button>
-      <a class="btn alt" href="https://linkedin.com/in/avery-le">LinkedIn</a>
-      <a class="btn alt" href="https://github.com/averyle">GitHub</a>
+      <button class="pill" id="copy" type="button" data-cur="copy">Copy email</button>
+      <a class="pill" href="https://linkedin.com/in/avery-le" data-cur="open">LinkedIn</a>
+      <a class="pill" href="https://github.com/averyle" data-cur="open">GitHub</a>
     </div>
   </div>
 </section>
 
-<footer class="wood">
-  <div class="wrap"><span>© 2026 Avery Le</span><span>Made in Seattle</span></div>
-</footer>
+<footer><div class="wrap"><span>© 2026 Avery Le</span><a href="#top">Back to top</a></div></footer>
 
 <script>
 {
-  const skills = [
-    ['Languages', ['Python','SQL','Java','C/C++','Swift','Bash']],
-    ['LLM and ML', ['LangGraph','LangSmith','RAG','Prompt engineering','LLM evals','PyTorch']],
-    ['Cloud and tools', ['AWS ECS','Lambda','S3','Textract','IAM','CDK','Docker','Redis','GitLab CI/CD','Git','REST APIs']]
-  ];
-  document.getElementById('sk').innerHTML = skills.map(([h, xs]) =>
-    `<div><h3>${h}</h3><div class="chips">${xs.map(x => `<span>${x}</span>`).join('')}</div></div>`).join('');
+const $ = s => document.querySelector(s);
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine = matchMedia('(pointer: fine)').matches;
 
-  const words = ['AI agents','LangGraph','evals','PyTorch','AWS','making things','vlogging','chasing the impossible'];
-  const run = words.map(w => `<span>${w}</span><span>✦</span>`).join('');
-  document.getElementById('mq').innerHTML = run + run;
-
-  // TV channels
-  const chans = [...document.querySelectorAll('.ch')];
-  const knob = document.getElementById('knob');
-  let c = 0;
-  document.getElementById('chan').addEventListener('click', () => {
-    chans[c].style.display = 'none';
-    c = (c + 1) % chans.length;
-    chans[c].style.display = '';
-    knob.style.transformOrigin = '443px 414px';
-    knob.style.transition = 'transform .3s';
-    knob.style.transform = `rotate(${c * 120}deg)`;
+/* ---------- desk objects ---------- */
+const S = 'xmlns="http://www.w3.org/2000/svg"';
+const shadow = (cx, cy, rx, ry) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#sh)"/>`;
+const defs = `<defs><radialGradient id="sh"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>`;
+const art = {
+  coffee: `${shadow(108,108,84,84)}
+    <circle cx="100" cy="100" r="74" fill="#e9e1d4"/><circle cx="100" cy="100" r="74" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
+    <circle cx="100" cy="100" r="58" fill="#d8cfc1"/>
+    <rect x="140" y="88" width="36" height="22" rx="11" fill="#f1ebe1"/>
+    <circle cx="100" cy="100" r="48" fill="#f6f1e8"/>
+    <circle cx="100" cy="100" r="39" fill="#3a1c0f"/><circle cx="100" cy="100" r="39" fill="url(#cr)"/>
+    <ellipse cx="88" cy="88" rx="12" ry="6" fill="#fff" opacity=".18" transform="rotate(-30 88 88)"/>
+    <defs><radialGradient id="cr" cx=".4" cy=".4"><stop offset="0" stop-color="#8a5532" stop-opacity=".8"/><stop offset=".7" stop-color="#4b2614" stop-opacity=".4"/><stop offset="1" stop-color="#1e0d06"/></radialGradient></defs>`,
+  notebook: `${shadow(108,110,72,92)}
+    <g transform="rotate(-6 100 100)"><rect x="42" y="22" width="118" height="160" rx="8" fill="#1c1515"/>
+    <rect x="42" y="22" width="118" height="160" rx="8" fill="url(#nb)"/>
+    <rect x="156" y="28" width="5" height="148" fill="#e8dfd0" opacity=".85"/>
+    <rect x="128" y="22" width="9" height="160" fill="#0b0808"/>
+    <rect x="42" y="22" width="12" height="160" rx="4" fill="#000" opacity=".3"/></g>
+    <defs><linearGradient id="nb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a2f2e" stop-opacity=".6"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs>`,
+  glasses: `${shadow(104,112,86,40)}
+    <g fill="rgba(255,255,255,.07)" stroke="#120a0a" stroke-width="6"><circle cx="64" cy="104" r="32"/><circle cx="136" cy="104" r="32"/></g>
+    <path d="M94 98 Q100 90 106 98" fill="none" stroke="#120a0a" stroke-width="5"/>
+    <path d="M33 96 L14 40 M167 96 L186 40" stroke="#120a0a" stroke-width="5" stroke-linecap="round"/>
+    <path d="M48 86 Q58 78 70 80 M120 86 Q130 78 142 80" stroke="#fff" stroke-opacity=".45" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+  calc: `${shadow(106,108,70,88)}
+    <g transform="rotate(7 100 100)"><rect x="46" y="20" width="108" height="160" rx="12" fill="#cfc6b8"/><rect x="46" y="20" width="108" height="160" rx="12" fill="url(#cl)"/>
+    <rect x="58" y="32" width="84" height="32" rx="5" fill="#2c3a30"/><text x="134" y="56" text-anchor="end" font-family="Hanken Grotesk,sans-serif" font-size="18" fill="#b9d3b8">2,000→3</text>
+    ${[0,1,2,3].map(r=>[0,1,2].map(c=>`<rect x="${60+c*28}" y="${76+r*24}" width="22" height="17" rx="4" fill="${c===2&&r===3?'#8f1c28':'#efe8dd'}"/>`).join('')).join('')}</g>
+    <defs><linearGradient id="cl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity=".15"/></linearGradient></defs>`,
+  camera: `${shadow(104,120,86,56)}
+    <rect x="22" y="58" width="156" height="94" rx="14" fill="#151111"/>
+    <rect x="22" y="58" width="156" height="30" rx="14" fill="#cfcac2"/><rect x="22" y="74" width="156" height="14" fill="#cfcac2"/>
+    <rect x="132" y="46" width="30" height="14" rx="4" fill="#a7a19a"/>
+    <circle cx="100" cy="112" r="34" fill="#a9a39c"/><circle cx="100" cy="112" r="27" fill="#0d0a0a"/>
+    <circle cx="100" cy="112" r="18" fill="url(#ln)"/><circle cx="92" cy="104" r="5" fill="#fff" opacity=".55"/>
+    <rect x="38" y="66" width="22" height="14" rx="3" fill="#2a2524"/>
+    <defs><radialGradient id="ln" cx=".4" cy=".35"><stop offset="0" stop-color="#5a2a5e"/><stop offset=".6" stop-color="#1a2240"/><stop offset="1" stop-color="#050508"/></radialGradient></defs>`,
+  medal: `${shadow(106,126,56,56)}
+    <path d="M70 18 L100 92 L130 18 Z" fill="#7e1422"/><path d="M70 18 L88 18 L108 70 L100 92Z" fill="#a8202f"/>
+    <circle cx="100" cy="128" r="46" fill="#b98a2e"/><circle cx="100" cy="128" r="46" fill="url(#gd)"/>
+    <circle cx="100" cy="128" r="34" fill="none" stroke="#f3d27a" stroke-opacity=".7" stroke-width="2"/>
+    <path d="M100 106 l6 14 15 1-12 9 4 15-13-8-13 8 4-15-12-9 15-1z" fill="#f3d27a" opacity=".9"/>
+    <defs><radialGradient id="gd" cx=".35" cy=".3"><stop offset="0" stop-color="#fbe7a8" stop-opacity=".9"/><stop offset=".6" stop-color="#c99a3a" stop-opacity=".2"/><stop offset="1" stop-color="#6d4a12" stop-opacity=".8"/></radialGradient></defs>`
+};
+const items = [
+  {k:'coffee', x:13, y:66, r:-8, cap:'same-day fixes, every day', lbl:'Coffee', t:'Same-day fixes', d:'I scope features with product, fix bugs the same day with QA, and mentor 4 engineers.'},
+  {k:'notebook', x:86, y:60, r:6, cap:'evals that tell the truth', lbl:'Notebook', t:'Honest evals', d:'LangSmith evals and monitoring that score agent output and show exactly where agents fail in production traces.'},
+  {k:'glasses', x:15, y:20, r:-14, cap:'a researcher’s eye', lbl:'Glasses', t:'Research rigor', d:'200+ PyTorch experiments on latent representations of video, with a 58% improvement on a new timestamp-prediction task.'},
+  {k:'calc', x:85, y:17, r:4, cap:'math you can audit', lbl:'Calculator', t:'Math you can audit', d:'Financial math runs in a deterministic engine instead of the LLM, so every number in a deal analysis can be checked. Plus: inference cost cut from about $2,000 to $3 a month.'},
+  {k:'camera', x:34, y:88, r:-4, cap:'a storyteller at heart', lbl:'Camera', t:'A creative eye', d:'I ran a vlog channel in 2021: filming, editing and telling stories. I still build like a storyteller.'},
+  {k:'medal', x:66, y:88, r:8, cap:'chasing the impossible', lbl:'Medal', t:'Chasing the impossible', d:'Competition wins in Vietnam in 2017, an AWS Machine Learning Scholarship in 2021, and the habit of going after hard things never left.'}
+];
+const desk = $('#deskArea');
+desk.insertAdjacentHTML('beforeend', items.map((o, i) => `
+  <button class="obj" type="button" data-i="${i}" aria-pressed="false" aria-label="${o.lbl}: ${o.t}" data-cur="${fine ? 'drag' : ''}" style="left:${o.x}%;top:${o.y}%;--r:${o.r}deg">
+    <svg ${S} viewBox="0 0 200 200" aria-hidden="true">${defs}<circle class="ring" cx="100" cy="100" r="96" fill="none" stroke="#efe4d2" stroke-width="1.5" stroke-dasharray="3 6"/>${art[o.k]}</svg>
+    <svg class="capsvg" ${S} viewBox="0 0 200 200" aria-hidden="true"><path id="arc${i}" d="M8 100 A92 92 0 0 1 192 100" fill="none"/><text class="cap"><textPath href="#arc${i}" startOffset="50%" text-anchor="middle">${o.cap}</textPath></text></svg>
+    <span class="lbl">${o.lbl}</span>
+  </button>`).join(''));
+const objs = [...desk.querySelectorAll('.obj')];
+const bt = $('#bt'), bd = $('#bd');
+const pick = i => {
+  objs.forEach((b, j) => b.setAttribute('aria-pressed', j === i));
+  bt.textContent = items[i].t;
+  bd.textContent = items[i].d;
+};
+const canDrag = () => fine && innerWidth >= 900;
+objs.forEach((b, i) => {
+  let sx, sy, ox, oy, moved = false, down = false;
+  b.addEventListener('pointerdown', e => {
+    if (!canDrag()) return;
+    down = true; moved = false;
+    const dr = desk.getBoundingClientRect();
+    sx = e.clientX; sy = e.clientY;
+    ox = b.offsetLeft; oy = b.offsetTop;
+    b.setPointerCapture(e.pointerId);
+    b._dr = dr;
   });
-
-  // copy email
-  const copy = document.getElementById('copy');
-  copy.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText('averygnle@gmail.com'); copy.textContent = 'Copied!'; }
-    catch (e) { copy.textContent = 'Select the address to copy'; }
-    setTimeout(() => copy.textContent = 'Copy email', 2000);
-  });
-
-  // parallax
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const layers = [...document.querySelectorAll('[data-s]')];
-  let ticking = false;
-  const update = () => {
-    const vh = innerHeight;
-    for (const el of layers) {
-      const r = el.parentElement.getBoundingClientRect();
-      const d = (r.top + r.height / 2) - vh / 2;
-      el.style.transform = `translateY(${(d * parseFloat(el.dataset.s)).toFixed(1)}px)`;
+  b.addEventListener('pointermove', e => {
+    if (!down) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (!moved && Math.hypot(dx, dy) > 5) { moved = true; b.classList.add('drag'); }
+    if (moved) {
+      const w = desk.clientWidth, h = desk.clientHeight;
+      b.style.left = Math.min(Math.max(ox + dx, 40), w - 40) + 'px';
+      b.style.top = Math.min(Math.max(oy + dy, 40), h - 40) + 'px';
     }
-    ticking = false;
+  });
+  const end = () => { if (!down) return; down = false; b.classList.remove('drag'); if (moved) b._skip = true; };
+  b.addEventListener('pointerup', end);
+  b.addEventListener('pointercancel', end);
+  b.addEventListener('click', () => { if (b._skip) { b._skip = false; return; } pick(i); });
+});
+$('#tidy').addEventListener('click', () => {
+  objs.forEach((b, i) => { b.style.left = items[i].x + '%'; b.style.top = items[i].y + '%'; b.setAttribute('aria-pressed', 'false'); });
+  bt.innerHTML = 'What I Bring<small>to the</small>Table';
+  bd.textContent = 'Pick something up off the desk to see what it means.';
+});
+
+/* ---------- results toggle ---------- */
+const states = {
+  before: {cost: 2000, cw: 100, why: 'Containerized inference jobs running around the clock on ECS.', cl: 0, cwid: 50, comp: '1–5', compWhy: 'The comps agent often pulled stale or poorly matched sales.'},
+  after: {cost: 3, cw: .4, why: 'Moved containerized inference from ECS to Lambda with a custom warm-up step.', cl: 60, cwid: 40, comp: '7–10', compWhy: 'Rebuilt how the comps agent pulls and ranks market data so it favors recent, accurate sales.'}
+};
+let curCost = 3, raf = 0;
+const setState = k => {
+  const s = states[k];
+  $('#sBefore').setAttribute('aria-pressed', k === 'before');
+  $('#sAfter').setAttribute('aria-pressed', k === 'after');
+  $('#costBar').style.width = s.cw + '%';
+  $('#costWhy').textContent = s.why;
+  $('#compBar').style.left = s.cl + '%';
+  $('#compBar').style.width = s.cwid + '%';
+  $('#comp').innerHTML = s.comp + '<span style="font-size:.4em">/10</span>';
+  $('#compWhy').textContent = s.compWhy;
+  const from = curCost, to = s.cost, t0 = performance.now();
+  cancelAnimationFrame(raf);
+  const step = now => {
+    const p = still ? 1 : Math.min((now - t0) / 900, 1), e = 1 - (1 - p) ** 3;
+    curCost = Math.round(from + (to - from) * e);
+    $('#cost').textContent = '$' + curCost.toLocaleString('en-US');
+    if (p < 1) raf = requestAnimationFrame(step);
   };
-  if (!still) {
-    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-    addEventListener('resize', update);
-    update();
+  raf = requestAnimationFrame(step);
+};
+$('#sBefore').addEventListener('click', () => setState('before'));
+$('#sAfter').addEventListener('click', () => setState('after'));
+
+/* ---------- project list ---------- */
+const work = [
+  ['Deal-analysis agents', 'LangGraph', 'LangGraph agents that research properties, estimate value and write the deal analysis investors use to decide on deals.'],
+  ['Document pipeline', 'S3 · Textract · LLMs', 'S3, Textract OCR and LLM field extraction for 1,400+ users. It cut processing time in half.'],
+  ['Comps consensus check', 'Multi-model', 'Validates property comps by combining parallel LLM judgments with deterministic scoring.'],
+  ['Exit-strategy engine', 'Multi-agent', 'A multi-agent exit-strategy analysis that does all financial math in a deterministic engine instead of the LLM, so every number can be audited.'],
+  ['Chat with your report', 'Redis · LangGraph', 'A custom Redis (AWS MemoryDB) checkpointer for LangGraph so users can chat with agents and edit the reports they generate.'],
+  ['The $3 inference bill', 'ECS → Lambda', 'Moved containerized inference jobs from ECS to Lambda with a custom warm-up step, cutting cost from about $2,000 to $3 a month.'],
+  ['Offer history at scale', 'DynamoDB', 'Core entities in a 20-entity single-table schema, using GSIs and conditional transactions to keep an append-only offer history consistent under concurrent writes.'],
+  ['Infrastructure and safety', 'CDK · GitLab CI/CD', 'AWS infrastructure (ECS, Lambda, S3, Textract, Redis, Docker) with CDK and GitLab CI/CD, including IAM permissions, secrets, auth and prompt-injection defenses.'],
+  ['Video understanding research', 'PyTorch · NSF', '200+ experiments and ablations on latent representations of video at Western Washington University, with a 58% improvement on a new timestamp-prediction task. I wrote the video processing, training and evaluation code the team reused.']
+];
+$('#list').innerHTML = work.map(([t, g, d]) => `<details><summary data-cur="open"><span class="t">${t}</span><span class="tg">${g}<span class="pm">+</span></span></summary><div class="body">${d}</div></details>`).join('');
+
+/* ---------- timeline ---------- */
+const road = [
+  ['2017', 'Competition wins', 'Won competitions in Vietnam. Where the habit of chasing hard things started.'],
+  ['2021', 'AWS ML Scholarship', 'Awarded the AWS Machine Learning Scholarship in 06/2021.'],
+  ['2021', 'A vlog channel', 'Filming, editing and telling stories. The creative side never left.'],
+  ['2022', 'NSF-funded research', 'Video understanding research at Western Washington University, plus the International Achievement Award, 2022–2024.'],
+  ['2024', 'B.S. Computer Science', 'With a minor in mathematics, from Western Washington University in 03/2024.'],
+  ['Now', 'AI Engineer', 'Building agents at HorAIzen that investors use to make real decisions.']
+];
+const rail = $('#rail');
+rail.innerHTML = road.map(([y, t, d]) => `<article class="card"><div class="y">${y}</div><h3>${t}</h3><p>${d}</p></article>`).join('');
+const slide = dir => rail.scrollBy({left: dir * (rail.querySelector('.card').offsetWidth + 14), behavior: still ? 'auto' : 'smooth'});
+$('#prev').addEventListener('click', () => slide(-1));
+$('#next').addEventListener('click', () => slide(1));
+rail.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); slide(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); slide(-1); } });
+
+/* ---------- skills ---------- */
+const skills = ['Python','LangGraph','LangSmith','RAG','LLM evals','Prompt engineering','PyTorch','SQL','AWS','Lambda','ECS','Textract','CDK','Docker','Redis','DynamoDB','GitLab CI/CD','Java','C/C++','Swift','Bash','REST APIs'];
+$('#cloud').innerHTML = skills.map(s => `<span>${s}</span>`).join(' <i>·</i> ');
+
+const notes = [
+  ['skills', 'my abilities', ['LangGraph agents', 'RAG and prompt engineering', 'LLM evals with LangSmith', 'PyTorch experiments']],
+  ['tools', 'what I build with', ['AWS: ECS, Lambda, S3, Textract, IAM', 'CDK and GitLab CI/CD', 'Docker and Redis', 'DynamoDB, REST APIs']],
+  ['languages', 'what I speak', ['Python', 'SQL', 'Java and C/C++', 'Swift and Bash']]
+];
+const nb = $('#notes');
+nb.innerHTML = notes.map(([h, s2, xs]) => `<button class="note" type="button" data-cur="shuffle"><h3>${h}</h3><small>${s2}</small><ul>${xs.map(x => `<li>${x}</li>`).join('')}</ul><span class="nx">tap to shuffle</span></button>`).join('');
+let order = [0, 1, 2];
+const lay = () => [...nb.children].forEach((n, i) => {
+  const pos = order.indexOf(i);
+  n.style.zIndex = 3 - pos;
+  n.style.transform = `rotate(${[-2, 4, -6][pos]}deg) translate(${pos * 10}px,${pos * 8}px)`;
+});
+nb.addEventListener('click', e => {
+  if (!e.target.closest('.note')) return;
+  order.push(order.shift()); lay();
+});
+lay();
+
+/* ---------- copy ---------- */
+const copy = $('#copy');
+copy.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText('averygnle@gmail.com'); copy.textContent = 'Copied!'; }
+  catch (e) { copy.textContent = 'Select the address above'; }
+  setTimeout(() => copy.textContent = 'Copy email', 2000);
+});
+
+/* ---------- frame tilt ---------- */
+const frame = $('#frame');
+if (fine && !still) {
+  frame.parentElement.addEventListener('pointermove', e => {
+    const r = frame.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    frame.style.setProperty('--ry', (x * 16).toFixed(2) + 'deg');
+    frame.style.setProperty('--rx', (-y * 16).toFixed(2) + 'deg');
+  });
+  frame.parentElement.addEventListener('pointerleave', () => { frame.style.setProperty('--rx', '0deg'); frame.style.setProperty('--ry', '0deg'); });
+}
+
+/* ---------- hero: reeded glass + letters ---------- */
+const hero = $('#top'), cv = $('#glass'), ctx = cv.getContext('2d');
+const off = document.createElement('canvas'), oc = off.getContext('2d');
+let W = 0, H = 0, dpr = 1, sw = 20, shade = null;
+const blobs = [
+  [.22, .32, .42, '168,22,38', .95], [.78, .22, .38, '110,10,22', .95], [.58, .78, .48, '196,38,52', .7],
+  [.12, .82, .34, '80,6,14', .95], [.86, .72, .26, '236,206,186', .3], [.42, .42, .22, '244,224,204', .22], [.66, .5, .3, '140,16,30', .8]
+];
+const size = () => {
+  const r = cv.getBoundingClientRect();
+  dpr = Math.min(devicePixelRatio || 1, 1.5);
+  W = cv.width = Math.max(1, Math.round(r.width * dpr));
+  H = cv.height = Math.max(1, Math.round(r.height * dpr));
+  off.width = W; off.height = H;
+  sw = Math.max(Math.round(18 * dpr), Math.round(W / 32));
+  const s = document.createElement('canvas'); s.width = sw; s.height = 1;
+  const sc = s.getContext('2d'), g = sc.createLinearGradient(0, 0, sw, 0);
+  g.addColorStop(0, 'rgba(255,236,226,.20)'); g.addColorStop(.15, 'rgba(255,236,226,.05)');
+  g.addColorStop(.65, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.38)');
+  sc.fillStyle = g; sc.fillRect(0, 0, sw, 1);
+  shade = ctx.createPattern(s, 'repeat');
+};
+const grad = (x, y, r, rgb, a) => {
+  const g = oc.createRadialGradient(x, y, 0, x, y, r);
+  g.addColorStop(0, `rgba(${rgb},${a})`); g.addColorStop(1, `rgba(${rgb},0)`);
+  oc.fillStyle = g; oc.fillRect(x - r, y - r, 2 * r, 2 * r);
+};
+let mx = .5, my = .45, tx = .5, ty = .45, hasMouse = false, px = -9999, py = -9999;
+const paint = t => {
+  oc.fillStyle = '#1f0408'; oc.fillRect(0, 0, W, H);
+  const m = Math.max(W, H);
+  blobs.forEach((b, i) => {
+    const x = (b[0] + Math.sin(t * .00022 * (i + 1) + i) * .07) * W;
+    const y = (b[1] + Math.cos(t * .00017 * (i + 2) + i * 2) * .07) * H;
+    grad(x, y, b[2] * m, b[3], b[4]);
+  });
+  grad(mx * W, my * H, .26 * m, '214,46,60', .8);
+  grad(mx * W, my * H, .07 * m, '255,236,222', .5);
+  for (let x = 0; x < W; x += sw) {
+    const sx = Math.max(0, x - sw * .6), sWid = Math.min(sw * 2.2, W - sx);
+    ctx.save(); ctx.translate(x + sw, 0); ctx.scale(-1, 1);
+    ctx.drawImage(off, sx, 0, sWid, H, 0, 0, sw, H);
+    ctx.restore();
   }
+  ctx.fillStyle = shade; ctx.fillRect(0, 0, W, H);
+};
+
+// split name into letters
+const nameEl = $('#name');
+nameEl.querySelectorAll('span').forEach(sp => {
+  sp.innerHTML = [...sp.textContent].map(ch => `<span class="l" aria-hidden="true">${ch}</span>`).join('');
+});
+const letters = [...nameEl.querySelectorAll('.l')].map(el => ({
+  el, x: 0, y: 0, r: 0, cx: 0, cy: 0,
+  vx: Math.random() * 2 - 1, vy: Math.random() * 2 - 1, vr: (Math.random() - .5) * 120
+}));
+const measure = () => {
+  const nr = nameEl.getBoundingClientRect();
+  letters.forEach(L => {
+    L.cx = nr.left + scrollX + L.el.offsetLeft + L.el.offsetWidth / 2;
+    L.cy = nr.top + scrollY + L.el.offsetTop + L.el.offsetHeight / 2;
+  });
+};
+
+hero.addEventListener('pointermove', e => {
+  const r = hero.getBoundingClientRect();
+  tx = (e.clientX - r.left) / r.width; ty = (e.clientY - r.top) / r.height;
+  hasMouse = true;
+});
+hero.addEventListener('pointerleave', () => { hasMouse = false; });
+addEventListener('pointermove', e => { px = e.clientX + scrollX; py = e.clientY + scrollY; }, {passive: true});
+
+// cursor ring
+const cur = $('#cur'), curLbl = cur.querySelector('span');
+let cx = -100, cy = -100, ccx = -100, ccy = -100;
+if (fine) {
+  cur.style.display = 'flex';
+  addEventListener('pointermove', e => { cx = e.clientX; cy = e.clientY; }, {passive: true});
+  document.addEventListener('pointerover', e => {
+    const el = e.target.closest('[data-cur]');
+    const lab = el && el.dataset.cur;
+    cur.classList.toggle('big', !!lab);
+    if (lab) curLbl.textContent = lab;
+  });
+}
+
+let heroOn = true;
+const heroObs = new IntersectionObserver(es => { heroOn = es[0].isIntersecting; });
+heroObs.observe(hero);
+
+const loop = t => {
+  if (heroOn) {
+    if (!hasMouse) { tx = .5 + Math.sin(t * .0004) * .22; ty = .45 + Math.cos(t * .0003) * .15; }
+    mx += (tx - mx) * .06; my += (ty - my) * .06;
+    paint(t);
+    const p = Math.min(Math.max(scrollY / (hero.offsetHeight * .75), 0), 1);
+    letters.forEach(L => {
+      let gx = L.vx * p * innerWidth * .55, gy = L.vy * p * innerHeight * .5, gr = L.vr * p;
+      const dx = L.cx - px, dy = L.cy - py, d = Math.hypot(dx, dy);
+      if (fine && d < 200 && d > 0) { const f = (200 - d) / 200; gx += dx / d * f * 70; gy += dy / d * f * 70; gr += dx / d * f * 18; }
+      L.x += (gx - L.x) * .14; L.y += (gy - L.y) * .14; L.r += (gr - L.r) * .14;
+      L.el.style.transform = `translate(${L.x.toFixed(1)}px,${L.y.toFixed(1)}px) rotate(${L.r.toFixed(1)}deg)`;
+      L.el.style.opacity = (1 - p * .75).toFixed(2);
+    });
+  }
+  if (fine) {
+    ccx += (cx - ccx) * .22; ccy += (cy - ccy) * .22;
+    cur.style.transform = `translate(${ccx.toFixed(1)}px,${ccy.toFixed(1)}px)`;
+  }
+  requestAnimationFrame(loop);
+};
+
+size(); measure();
+addEventListener('resize', () => { size(); measure(); if (still) paint(0); });
+document.fonts && document.fonts.ready.then(measure);
+if (still) paint(0); else requestAnimationFrame(loop);
 }
 </script>
 </body>
