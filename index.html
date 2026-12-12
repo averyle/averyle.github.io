@@ -11,7 +11,7 @@
 <style>
 :root{color-scheme:dark;--bg:#2a060b;--deep:#170306;--red:#7e1422;--crim:#c2283a;--cream:#efe4d2;--rose:#d9b8ad;--mute:#b9938b;--ink:#260a0e}
 *{box-sizing:border-box;min-width:0}
-html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:80px}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:0px}
 body{margin:0;background:var(--bg);color:var(--cream);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 a{color:inherit}
@@ -27,11 +27,24 @@ p{margin:0 0 1em;max-width:62ch}
 h2.big{font-size:clamp(56px,9vw,120px);line-height:.95}
 .lead{font-size:clamp(18px,1.7vw,20px);color:var(--rose)}
 
-/* nav */
-nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:40;display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(239,228,210,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);max-width:calc(100% - 24px)}
-nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;min-height:40px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;white-space:nowrap;transition:background .2s,color .2s}
-nav a:hover{background:var(--red);color:var(--cream)}
-@media(max-width:480px){nav a{padding:0 11px;font-size:14px}}
+/* nav: side index on desktop, menu on small screens */
+.side{position:fixed;right:clamp(14px,2vw,30px);top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:4px;opacity:0;pointer-events:none;transition:opacity .5s}
+.side.show{opacity:1;pointer-events:auto}
+.side::before{content:"";position:absolute;inset:-60px calc(-1 * clamp(14px,2vw,30px)) -60px -90px;z-index:-1;background:linear-gradient(to left,rgba(20,3,6,.95) 60%,rgba(20,3,6,0));-webkit-mask-image:linear-gradient(transparent,#000 25%,#000 75%,transparent);mask-image:linear-gradient(transparent,#000 25%,#000 75%,transparent);opacity:0;transition:opacity .3s;pointer-events:none}
+.side:hover::before,.side:focus-within::before{opacity:1}
+.side a{display:flex;align-items:center;gap:10px;min-height:30px;color:var(--mute);text-decoration:none;font-size:12px;letter-spacing:.16em;text-transform:uppercase;transition:color .3s}
+.side a span{opacity:0;transform:translateX(6px);transition:opacity .3s,transform .3s}
+.side a i{display:block;width:14px;height:1px;background:currentColor;transition:width .35s cubic-bezier(.2,.8,.2,1)}
+.side:hover a span,.side:focus-within a span{opacity:1;transform:none}
+.side a.on{color:var(--cream)}.side a.on i{width:36px}
+.side a:hover{color:var(--cream)}
+.mbtn{display:none;position:fixed;top:12px;right:12px;z-index:62;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(239,228,210,.28);background:rgba(26,4,8,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--cream);font:500 13px/1 "Hanken Grotesk",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.menu{position:fixed;inset:0;z-index:61;background:#160307;display:flex;flex-direction:column;justify-content:center;padding:0 9vw;gap:2px;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.menu.open{opacity:1;visibility:visible;transition:opacity .35s}
+.menu a{font:400 clamp(44px,12vw,64px)/1.25 "Pinyon Script",cursive;color:var(--cream);text-decoration:none;transform:translateY(10px);opacity:0;transition:transform .45s,opacity .45s}
+.menu.open a{transform:none;opacity:1}
+.menu.open a:nth-child(2){transition-delay:.04s}.menu.open a:nth-child(3){transition-delay:.08s}.menu.open a:nth-child(4){transition-delay:.12s}.menu.open a:nth-child(5){transition-delay:.16s}.menu.open a:nth-child(6){transition-delay:.2s}.menu.open a:nth-child(7){transition-delay:.24s}
+@media(max-width:900px){.side{display:none}.mbtn{display:block}}
 
 /* hero */
 .hero{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;background:var(--deep);padding:110px max(5vw,16px) 90px}
@@ -241,10 +254,23 @@ html.nc,html.nc *{cursor:none!important}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="torn" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".045 .06" numOctaves="5" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="11" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <div id="cur" aria-hidden="true"><svg viewBox="0 0 20 22"><path d="M2 2 L18 9.5 L9 18.5 Z"/></svg><span></span></div>
 
-<nav aria-label="Sections">
-  <a href="#about">About me</a>
+<nav class="side" id="side" aria-label="Sections">
+  <a href="#about"><span>About</span><i></i></a>
+  <a href="#desk"><span>The desk</span><i></i></a>
+  <a href="#results"><span>Work</span><i></i></a>
+  <a href="#story"><span>Story</span><i></i></a>
+  <a href="#skills"><span>Toolkit</span><i></i></a>
+  <a href="#off"><span>Off the clock</span><i></i></a>
+  <a href="#contact"><span>Contact</span><i></i></a>
+</nav>
+<button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+<nav class="menu" id="menu" aria-label="Menu">
+  <a href="#about">About</a>
+  <a href="#desk">The desk</a>
   <a href="#results">Work</a>
   <a href="#story">Story</a>
+  <a href="#skills">Toolkit</a>
+  <a href="#off">Off the clock</a>
   <a href="#contact">Contact</a>
 </nav>
 
@@ -691,6 +717,24 @@ const nextPrint = () => {
 pr.addEventListener('click', nextPrint);
 pr.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') { e.preventDefault(); nextPrint(); } });
 
+
+
+/* ---------- nav ---------- */
+const side = $('#side'), mbtn = $('#mbtn'), menu = $('#menu');
+const heroEl = $('#top');
+new IntersectionObserver(es => side.classList.toggle('show', !es[0].isIntersecting), {threshold: .35}).observe(heroEl);
+const spy = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  side.querySelectorAll('a').forEach(a => { const on = a.hash === '#' + e.target.id; a.classList.toggle('on', on); on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); });
+}), {rootMargin: '-45% 0px -50% 0px'});
+side.querySelectorAll('a').forEach(a => spy.observe($(a.hash)));
+const setMenu = open => {
+  menu.classList.toggle('open', open); mbtn.setAttribute('aria-expanded', open); mbtn.textContent = open ? 'Close' : 'Menu';
+  document.body.style.overflow = open ? 'hidden' : '';
+};
+mbtn.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); mbtn.focus(); } });
 
 /* ---------- skills hint ---------- */
 const hint = $('.sk-hint');
