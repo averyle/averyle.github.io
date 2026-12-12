@@ -155,6 +155,37 @@ background-size:0 0,100% 12px,100% 12px;background-position:0 0,0 11px,0 calc(10
 .skills .grp{display:flex;flex-wrap:wrap;gap:8px 40px;margin-top:20px;color:var(--rose);font-size:16px;justify-content:center;text-align:center}
 .skills .grp b{color:var(--cream);font-weight:600;display:block}
 
+/* off the clock */
+.off{background:radial-gradient(80% 70% at 100% 0%,#4a0d16 0%,var(--bg) 60%)}
+.off .lead{max-width:46ch;margin:14px 0 0}
+.off-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,70px);margin-top:clamp(36px,5vw,60px);align-items:start}
+@media(max-width:860px){.off-grid{grid-template-columns:minmax(0,1fr)}}
+.receipt{position:relative;background:#f1e7d6;color:var(--ink);padding:34px clamp(22px,4vw,44px) 40px;border-radius:4px;transform:rotate(-1.2deg);box-shadow:0 30px 60px rgba(8,1,2,.5);
+-webkit-mask:radial-gradient(9px at 50% 100%,#0000 98%,#000) 50% 100%/18px 100% repeat-x;mask:radial-gradient(9px at 50% 100%,#0000 98%,#000) 50% 100%/18px 100% repeat-x}
+.receipt h3{font:600 13px/1 "Hanken Grotesk",sans-serif;letter-spacing:.22em;text-transform:uppercase;text-align:center;color:#7e1422}
+.receipt .sub{text-align:center;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;margin:6px 0 20px;color:#5a3a35}
+.rows{border-top:1.5px dashed rgba(38,10,14,.35);border-bottom:1.5px dashed rgba(38,10,14,.35);padding:10px 0}
+.rows div{display:flex;align-items:baseline;gap:10px;padding:7px 0;font-size:16px}
+.rows div::after{content:"";order:1;flex:1;border-bottom:1.5px dotted rgba(38,10,14,.3);translate:0 -4px}
+.rows span{order:0}
+.rows b{order:2;font:500 30px/1 "Cormorant Garamond",serif;font-variant-numeric:tabular-nums}
+.stamp{flex:none;width:112px;height:112px;padding:10px;border-radius:50%;border:2.5px solid #a8202f;color:#a8202f;display:grid;place-items:center;text-align:center;font:700 12px/1.25 "Hanken Grotesk",sans-serif;letter-spacing:.14em;text-transform:uppercase;transform:rotate(14deg);opacity:.86;box-shadow:inset 0 0 0 5px #f1e7d6,inset 0 0 0 6.5px #a8202f}
+.stamp b{display:block;margin:2px 0;font:500 34px/1 "Cormorant Garamond",serif;letter-spacing:0}
+.pick{margin-top:22px;display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,30px);text-align:center}
+.pk{flex:1;min-width:0}
+.pick .card2{min-height:92px;display:grid;place-items:center;align-content:center;gap:2px;transition:opacity .25s,transform .25s}
+.pick .card2.out{opacity:0;transform:translateY(8px)}
+.pick .cat{font:600 12px "Hanken Grotesk",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#7e1422}
+.pick .nm{font:500 clamp(26px,3vw,34px)/1.1 "Cormorant Garamond",serif}
+.pick .ct{font-size:15px;color:#5a3a35}
+.pick button{margin-top:12px;background:var(--ink);color:#f1e7d6;border-color:var(--ink)}
+.filmcard{position:relative;padding:34px 30px;border:1px solid rgba(239,228,210,.25);border-radius:18px;background:rgba(10,1,3,.25)}
+.filmcard .k{font:600 13px "Hanken Grotesk",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.filmcard .h{font-family:"Pinyon Script",cursive;font-size:clamp(52px,6vw,76px);line-height:1.1;margin:10px 0 6px;overflow-wrap:anywhere}
+.filmcard p{color:var(--rose);margin:0 0 22px}
+.filmcard .holes{position:absolute;left:0;right:0;height:12px;background:radial-gradient(circle,rgba(239,228,210,.22) 3px,transparent 3.5px) 0 0/22px 12px repeat-x}
+.filmcard .holes.t{top:10px}.filmcard .holes.b{bottom:10px}
+
 /* contact */
 .contact{background:radial-gradient(80% 100% at 80% 100%,var(--crim) 0%,var(--red) 35%,var(--deep) 85%);text-align:center;overflow:hidden}
 .contact h2{font-family:"Pinyon Script",cursive;font-size:clamp(90px,16vw,220px);line-height:.95}
@@ -293,6 +324,40 @@ html.nc,html.nc *{cursor:none!important}
       <div><b>B.S. Computer Science, Minor in Mathematics</b>Western Washington University, 03/2024</div>
       <div><b>International Achievement Award</b>2022–2024</div>
       <div><b>AWS Machine Learning Scholarship</b>06/2021</div>
+    </div>
+  </div>
+</section>
+
+<section class="band off" id="off">
+  <div class="wrap">
+    <h2 class="big script">Off the clock</h2>
+    <p class="lead">When I'm not building agents, I'm eating my way through Seattle or shooting a roll of film.</p>
+    <div class="off-grid">
+      <div class="receipt">
+        <h3>Avery's table · 2026</h3>
+        <div class="sub">a year in food, by the numbers</div>
+        <div class="rows">
+          <div><span>Restaurants, all time</span><b data-n="535">535</b></div>
+          <div><span>Ranked this year</span><b data-n="186">186</b></div>
+          <div><span>Still on the list</span><b data-n="122">122</b></div>
+          <div><span>Cities eaten in</span><b data-n="38">38</b></div>
+          <div><span>Minutes at the table</span><b data-n="19530">19,530</b></div>
+        </div>
+        <div class="pick">
+          <div class="stamp" aria-label="Top 5% diner in Seattle"><span>Top <b>5%</b> diner in Seattle</span></div>
+          <div class="pk">
+          <div class="card2" id="spot" aria-live="polite"><span class="cat">Top restaurant of 2026</span><span class="nm">Sonmari</span><span class="ct">Los Angeles, CA</span></div>
+          <button class="pill" id="spotBtn" type="button" data-cur="hungry?">Pick a spot</button>
+          </div>
+        </div>
+      </div>
+      <div class="filmcard">
+        <span class="holes t"></span><span class="holes b"></span>
+        <div class="k">Shot on 35mm</div>
+        <div class="h">@avewysfilm</div>
+        <p>I shoot film for the same reason I build things: you only get so many frames, so you learn to make each one count.</p>
+        <a class="pill" href="https://instagram.com/avewysfilm" data-cur="open">See my film on Instagram</a>
+      </div>
     </div>
   </div>
 </section>
@@ -567,6 +632,42 @@ const orbLoop = t => {
 orbSize(); drawOrb();
 addEventListener('resize', () => { orbSize(); drawOrb(); });
 if (!still) requestAnimationFrame(orbLoop);
+
+
+/* ---------- off the clock ---------- */
+const spots = [
+  ['Top restaurant of 2026', 'Sonmari', 'Los Angeles, CA'],
+  ['Pastries', 'The Flour Box', 'Seattle, WA'],
+  ['Coffee', "Howdy Y'all Coffee", 'Seattle, WA'],
+  ['Drinks', 'The Cove', 'Seattle, WA'],
+  ['Dessert', 'Ayada', 'New York, NY'],
+  ['A perfect 10', 'Kata Robata', 'Houston, TX']
+];
+let si = 0;
+const spot = $('#spot');
+$('#spotBtn').addEventListener('click', () => {
+  si = (si + 1) % spots.length;
+  const [c, n, t] = spots[si];
+  const put = () => { spot.innerHTML = `<span class="cat">${c}</span><span class="nm">${n}</span><span class="ct">${t}</span>`; spot.classList.remove('out'); };
+  if (still) return put();
+  spot.classList.add('out'); setTimeout(put, 230);
+});
+if (!still) {
+  const nums = [...document.querySelectorAll('.rows b[data-n]')];
+  nums.forEach(b => b.textContent = '0');
+  const io = new IntersectionObserver(es => {
+    if (!es[0].isIntersecting) return;
+    io.disconnect();
+    const t0 = performance.now();
+    const step = t => {
+      const k = Math.min(1, (t - t0) / 1400), e = 1 - Math.pow(1 - k, 3);
+      nums.forEach(b => b.textContent = Math.round(+b.dataset.n * e).toLocaleString('en-US'));
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }, {threshold: .4});
+  io.observe($('.rows'));
+}
 
 /* ---------- copy ---------- */
 const copy = $('#copy');
