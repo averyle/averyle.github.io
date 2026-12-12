@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avery Le</title>
+<meta name="claude:search" content="A personal portfolio website for an AI engineer, styled like a mid-century modern poster. It opens on an illustrated scene of a walnut television console on hairpin legs under a burnt-orange sun, with parallax hills and atomic starbursts. Visitors scroll through key results, work history, a timeline, skills and contact links. Also called a personal site, résumé site or retro portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--sky:#bcd8da;--orange:#d9632b;--mustard:#e3a92f;--sage:#a8b796;--sage-d:#6f8063;--burg:#6d1f2c;--walnut:#5a3520;--walnut-d:#3d2314;--gold:#e8bf5a;--paper:#f2e6d0;--ink:#2a1b12;--teal:#2f6b6a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--sky);color:var(--ink);font:17px/1.6 Jost,"Futura","Century Gothic",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.05;font-weight:400}
+h2{font-family:Shrikhand,Georgia,serif;font-size:clamp(34px,5vw,52px)}
+h3{font-weight:600;font-size:20px;line-height:1.25}
+p{margin:0 0 1em;max-width:62ch}
+.band{position:relative;padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto;position:relative}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--ink);background:var(--ink);color:var(--paper);transition:transform .2s}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn:hover{transform:translateY(-2px) rotate(-1deg)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:var(--sky);border-bottom:2px solid var(--ink)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding-inline:max(5vw,16px);max-width:none}
+nav .logo{font-family:Shrikhand,Georgia,serif;font-size:24px;text-decoration:none}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav ul a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;font-weight:500;border-radius:999px}
+nav ul a:hover{background:var(--paper)}
+@media(max-width:560px){nav ul li:not(:last-child){display:none}}
+
+/* hero */
+.hero{overflow:hidden;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;padding-bottom:clamp(90px,12vw,170px)}
+.hero h1{font-family:Shrikhand,Georgia,serif;font-size:clamp(64px,11vw,148px);color:var(--burg);margin:.05em 0 .15em;letter-spacing:-.01em}
+.hero .kick{font-weight:600;font-size:19px;color:var(--teal)}
+.hero .lede{font-size:clamp(18px,1.8vw,21px)}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.scene{position:relative;width:100%;aspect-ratio:1/1;max-width:600px;justify-self:center}
+.scene svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.chan{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);z-index:3;font:600 15px Jost,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:var(--mustard);color:var(--ink);cursor:pointer}
+.chan:hover{background:var(--gold)}
+.hills{position:absolute;left:-2%;width:104%;bottom:0;pointer-events:none}
+.hills svg{display:block;width:100%;height:clamp(110px,16vw,220px)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.scene{max-width:440px}}
+
+.spin{transform-box:fill-box;transform-origin:center;animation:spin 24s linear infinite}
+.bob{animation:bob 6s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.edge{stroke-dasharray:6 6;animation:flow 1.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-24}}
+.node{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.18)}}
+
+/* wood */
+.wood{background-color:var(--walnut);background-image:
+repeating-linear-gradient(92deg,rgba(0,0,0,.0) 0 18px,rgba(0,0,0,.09) 18px 21px,rgba(0,0,0,0) 21px 47px,rgba(255,220,170,.06) 47px 49px),
+repeating-linear-gradient(88deg,rgba(0,0,0,0) 0 63px,rgba(0,0,0,.12) 63px 66px,rgba(0,0,0,0) 66px 131px);color:var(--paper)}
+
+/* numbers */
+.nums h2{color:var(--gold);max-width:16ch}
+.nums .intro{margin:18px 0 40px;font-size:19px;color:#ead9bd}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px}
+.fig{background:rgba(30,15,6,.42);border:2px solid rgba(232,191,90,.4);border-radius:28px 28px 28px 6px;padding:24px}
+.fig b{display:block;font-family:Shrikhand,Georgia,serif;font-weight:400;font-size:clamp(40px,5vw,58px);line-height:1;color:var(--gold);margin-bottom:10px}
+.fig p{margin:0;color:#ead9bd}
+.fig.wide{grid-column:1/-1}
+.bars{display:grid;gap:12px;margin-top:16px}
+.bar{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;align-items:center;font-size:15px}
+.bar i{display:block;height:26px;border-radius:999px;background:var(--orange);min-width:6px}
+.bar i.g{background:var(--sage)}
+.bar span em{font-style:normal;color:var(--gold);font-weight:600}
+
+/* work */
+.work{background:var(--sage)}
+.work h2{color:var(--burg)}
+.jobs{display:grid;gap:22px;margin-top:36px}
+.job{background:var(--paper);border:2px solid var(--ink);border-radius:32px;padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:24px}
+.job .when{font-weight:600;color:var(--teal)}
+.job .org{font-style:italic}
+.job h3{font-size:24px;margin-bottom:6px}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}
+.groups h4{margin:0 0 6px;font-size:16px;color:var(--burg)}
+.groups ul{margin:0;padding-left:1.1em;font-size:16px}
+.groups li{margin-bottom:6px}
+@media(max-width:760px){.job{grid-template-columns:minmax(0,1fr)}}
+
+/* story */
+.story{background:var(--burg);color:#f3e2d6;overflow:hidden}
+.story h2{color:var(--sage);max-width:15ch}
+.story .intro{font-size:19px;margin-top:18px}
+.tl{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:0;position:relative}
+.tl::before{content:"";position:absolute;left:5.6em;top:8px;bottom:8px;width:3px;background:rgba(168,183,150,.5)}
+.tl li{display:grid;grid-template-columns:5em minmax(0,1fr);gap:1.6em;padding:14px 0;position:relative}
+.tl li::after{content:"";position:absolute;left:calc(5.6em - 7px);top:22px;width:17px;height:17px;border-radius:50%;background:var(--mustard);border:3px solid var(--burg)}
+.tl .y{font-family:Shrikhand,Georgia,serif;color:var(--mustard);font-size:20px;text-align:right}
+.tl h3{color:#fff}
+.tl p{margin:4px 0 0;font-size:16px;color:#e6cfc4}
+.float{position:absolute;pointer-events:none}
+
+/* skills */
+.skills{background:var(--sky)}
+.skills h2{color:var(--orange)}
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px;margin-top:36px}
+.sk h3{margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{padding:8px 16px;border-radius:999px;border:2px solid var(--ink);background:var(--paper);font-weight:500;font-size:16px;transition:transform .2s,background .2s}
+.chips span:hover{background:var(--orange);color:#fff;transform:rotate(-4deg) scale(1.06)}
+.edu{margin-top:40px;display:flex;flex-wrap:wrap;gap:16px 40px;padding-top:24px;border-top:2px solid var(--ink)}
+.edu b{display:block}
+.marquee{background:var(--mustard);border-block:2px solid var(--ink);overflow:hidden;white-space:nowrap;font-family:Shrikhand,Georgia,serif;font-size:clamp(22px,3vw,32px);padding:10px 0}
+.marquee div{display:inline-block;animation:mq 30s linear infinite}
+.marquee span{margin:0 .6em}
+.marquee span:nth-child(odd){color:var(--burg)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* contact */
+.contact{background:var(--orange);color:var(--ink);overflow:hidden}
+.contact h2{font-size:clamp(40px,7vw,88px);max-width:12ch;color:var(--paper);text-shadow:4px 4px 0 var(--burg)}
+.contact .intro{font-size:20px;margin:22px 0 28px}
+.links{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.mail{font-weight:600;font-size:clamp(18px,2.4vw,24px);margin-right:6px;overflow-wrap:anywhere}
+#copy{cursor:pointer;font:inherit;font-weight:600}
+footer{padding:22px max(5vw,16px);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">Avery Le</a>
+    <ul>
+      <li><a href="#numbers">Results</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#story">Story</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Say hi</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="kick">AI engineer · Seattle, WA</div>
+      <h1>Avery Le</h1>
+      <p class="lede">I build AI agents that do real work: they research, reason and write analyses that people use to make big decisions. On the side I make things, film things, and go after the ideas people tell me are impossible.</p>
+      <div class="cta">
+        <a class="btn" href="#numbers">See what I've built</a>
+        <a class="btn alt" href="#contact">Say hi</a>
+      </div>
+    </div>
+
+    <div class="scene" aria-label="Illustration of a walnut television console on hairpin legs under a burnt-orange sun">
+      <svg viewBox="0 0 600 600" role="img" aria-hidden="true">
+        <defs>
+          <linearGradient id="wd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4a2c"/><stop offset="1" stop-color="#4e2c19"/></linearGradient>
+          <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3c7f7c"/><stop offset="1" stop-color="#1f4a49"/></linearGradient>
+          <pattern id="grain" width="60" height="14" patternUnits="userSpaceOnUse"><path d="M0 7 Q15 3 30 7 T60 7" fill="none" stroke="#3d2314" stroke-opacity=".35" stroke-width="1.4"/></pattern>
+          <clipPath id="sc"><rect x="168" y="268" width="220" height="164" rx="34"/></clipPath>
+        </defs>
+        <!-- sun -->
+        <g data-s="-.12">
+          <circle cx="430" cy="150" r="108" fill="#d9632b"/>
+          <circle cx="430" cy="150" r="108" fill="none" stroke="#2a1b12" stroke-width="3"/>
+          <path d="M340 128 h180 M330 158 h200 M342 188 h176" stroke="#bcd8da" stroke-width="7" opacity=".55"/>
+        </g>
+        <!-- starbursts -->
+        <g data-s=".25"><g class="spin">
+          <path d="M120 70 l6 34 30-16-20 28 34 6-34 6 20 28-30-16-6 34-6-34-30 16 20-28-34-6 34-6-20-28 30 16z" fill="#e3a92f" stroke="#2a1b12" stroke-width="3" stroke-linejoin="round"/>
+        </g></g>
+        <g data-s=".4"><g class="spin" style="animation-duration:16s;animation-direction:reverse">
+          <path d="M548 330 l4 20 18-9-12 16 20 4-20 4 12 16-18-9-4 20-4-20-18 9 12-16-20-4 20-4-12-16 18 9z" fill="#6d1f2c"/>
+        </g></g>
+        <!-- boomerang -->
+        <g data-s=".18" class="bob"><path d="M40 300 q50-60 110-20 q-40-10-70 30 z" fill="#a8b796" stroke="#2a1b12" stroke-width="3" stroke-linejoin="round"/></g>
+        <!-- floor shadow -->
+        <ellipse cx="300" cy="560" rx="220" ry="16" fill="#2a1b12" opacity=".18"/>
+        <!-- hairpin legs -->
+        <g stroke="#2a1b12" stroke-width="5" fill="none" stroke-linecap="round">
+          <path d="M150 470 L130 556 M170 470 L130 556"/>
+          <path d="M450 470 L470 556 M430 470 L470 556"/>
+        </g>
+        <!-- cabinet -->
+        <rect x="110" y="230" width="380" height="248" rx="30" fill="url(#wd)" stroke="#2a1b12" stroke-width="4"/>
+        <rect x="110" y="230" width="380" height="248" rx="30" fill="url(#grain)"/>
+        <path d="M128 246 h344" stroke="#c9875a" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+        <!-- screen -->
+        <rect x="160" y="260" width="236" height="180" rx="40" fill="#2a1b12"/>
+        <g clip-path="url(#sc)">
+          <rect x="168" y="268" width="220" height="164" fill="url(#scr)"/>
+          <!-- channel 0: agent graph -->
+          <g class="ch" id="ch0">
+            <path class="edge" d="M210 310 L278 300 M278 300 L346 330 M210 310 L240 390 M278 300 L300 380 M240 390 L300 380 M346 330 L300 380" stroke="#f2e6d0" stroke-width="3" fill="none"/>
+            <circle class="node" cx="210" cy="310" r="12" fill="#e3a92f"/>
+            <circle class="node" style="animation-delay:.4s" cx="278" cy="300" r="12" fill="#d9632b"/>
+            <circle class="node" style="animation-delay:.8s" cx="346" cy="330" r="12" fill="#a8b796"/>
+            <circle class="node" style="animation-delay:1.2s" cx="240" cy="390" r="12" fill="#f2e6d0"/>
+            <circle class="node" style="animation-delay:1.6s" cx="300" cy="380" r="14" fill="#e8bf5a"/>
+            <text x="278" y="420" text-anchor="middle" fill="#f2e6d0" font-family="Jost,sans-serif" font-size="15" font-weight="600">agents at work</text>
+          </g>
+          <!-- channel 1: cost -->
+          <g class="ch" id="ch1" style="display:none">
+            <text x="278" y="300" text-anchor="middle" fill="#f2e6d0" font-family="Jost,sans-serif" font-size="15" font-weight="600">monthly inference bill</text>
+            <rect x="200" y="314" width="152" height="26" rx="13" fill="#d9632b"/>
+            <text x="194" y="333" text-anchor="end" fill="#f2e6d0" font-family="Jost,sans-serif" font-size="13">before</text>
+            <rect x="200" y="352" width="6" height="26" rx="3" fill="#e8bf5a"/>
+            <text x="194" y="371" text-anchor="end" fill="#f2e6d0" font-family="Jost,sans-serif" font-size="13">after</text>
+            <text x="216" y="371" fill="#e8bf5a" font-family="Shrikhand,serif" font-size="20">$3</text>
+            <text x="346" y="333" text-anchor="end" fill="#2a1b12" font-family="Jost,sans-serif" font-size="14" font-weight="700">$2,000</text>
+          </g>
+          <!-- channel 2: hello -->
+          <g class="ch" id="ch2" style="display:none">
+            <text x="278" y="350" text-anchor="middle" fill="#e3a92f" font-family="Shrikhand,serif" font-size="46">hi there!</text>
+            <text x="278" y="388" text-anchor="middle" fill="#f2e6d0" font-family="Jost,sans-serif" font-size="15">thanks for tuning in</text>
+          </g>
+          <!-- scanlines + glare -->
+          <path d="M168 280 H388 M168 292 H388 M168 304 H388 M168 316 H388 M168 328 H388 M168 340 H388 M168 352 H388 M168 364 H388 M168 376 H388 M168 388 H388 M168 400 H388 M168 412 H388 M168 424 H388" stroke="#000" stroke-opacity=".08" stroke-width="2"/>
+          <path d="M180 286 q30-14 80-10" stroke="#fff" stroke-opacity=".35" stroke-width="6" fill="none" stroke-linecap="round"/>
+        </g>
+        <!-- speaker + knobs -->
+        <rect x="416" y="262" width="54" height="120" rx="14" fill="#3d2314"/>
+        <g stroke="#c9875a" stroke-width="3" stroke-linecap="round" opacity=".8"><path d="M426 280 h34 M426 294 h34 M426 308 h34 M426 322 h34 M426 336 h34 M426 350 h34 M426 364 h34"/></g>
+        <g id="knob"><circle cx="443" cy="414" r="20" fill="#e8bf5a" stroke="#2a1b12" stroke-width="3"/><path d="M443 414 L443 398" stroke="#2a1b12" stroke-width="4" stroke-linecap="round"/></g>
+        <circle cx="443" cy="458" r="9" fill="#e8bf5a" stroke="#2a1b12" stroke-width="3"/>
+        <!-- antenna -->
+        <g stroke="#2a1b12" stroke-width="4" stroke-linecap="round"><path d="M300 230 L238 140 M300 230 L372 132"/></g>
+        <circle cx="238" cy="140" r="8" fill="#d9632b" stroke="#2a1b12" stroke-width="3"/>
+        <circle cx="372" cy="132" r="8" fill="#d9632b" stroke="#2a1b12" stroke-width="3"/>
+        <path d="M270 230 a30 22 0 0 1 60 0z" fill="#3d2314" stroke="#2a1b12" stroke-width="3"/>
+        <!-- plant -->
+        <g data-s=".06">
+          <path d="M70 556 l10-60 h46 l10 60z" fill="#2f6b6a" stroke="#2a1b12" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M103 496 C80 450 60 430 40 420 C70 420 95 440 103 470 C105 430 120 400 150 390 C130 420 115 450 103 496z" fill="#6f8063" stroke="#2a1b12" stroke-width="3" stroke-linejoin="round"/>
+        </g>
+      </svg>
+      <button class="chan" id="chan" type="button">Change the channel</button>
+    </div>
+  </div>
+
+  <div class="hills" aria-hidden="true">
+    <svg viewBox="0 0 1200 220" preserveAspectRatio="none" data-s=".08" style="position:absolute;bottom:40px"><path d="M0 120 C180 40 320 60 460 110 S760 30 920 80 S1120 60 1200 70 V220 H0z" fill="#a8b796"/></svg>
+    <svg viewBox="0 0 1200 220" preserveAspectRatio="none" data-s=".04" style="position:absolute;bottom:14px"><path d="M0 150 C200 90 380 160 560 130 S900 70 1200 140 V220 H0z" fill="#6f8063"/></svg>
+    <svg viewBox="0 0 1200 220" preserveAspectRatio="none" style="position:relative"><path d="M0 180 C240 140 420 200 640 176 S1000 150 1200 186 V220 H0z" fill="#5a3520"/></svg>
+  </div>
+</header>
+
+<section class="band nums wood" id="numbers">
+  <div class="wrap">
+    <h2>I make AI agents cheaper, sharper and auditable.</h2>
+    <p class="intro">Since 2024 I've been an AI engineer at HorAIzen, an AI platform that helps real estate investors analyze deals. Some of the results:</p>
+    <div class="figs">
+      <div class="fig wide">
+        <b>$2,000 → $3</b>
+        <p>a month in inference cost. I moved our containerized inference jobs from ECS to Lambda and added a custom warm-up step.</p>
+        <div class="bars" aria-hidden="true">
+          <div class="bar"><span>Before</span><i style="width:100%"></i></div>
+          <div class="bar"><span>After <em>$3</em></span><i class="g" style="width:.15%"></i></div>
+        </div>
+      </div>
+      <div class="fig">
+        <b>7–10 /10</b>
+        <p>comp relevance for ARV estimates, up from 1–5/10, after I rebuilt how the comps agent pulls and ranks market data.</p>
+      </div>
+      <div class="fig">
+        <b>1,400+</b>
+        <p>users on the document pipeline I built (S3, Textract OCR, LLM field extraction). It cut processing time in half.</p>
+      </div>
+      <div class="fig">
+        <b>4</b>
+        <p>engineers I mentor, while scoping features with product and fixing bugs with QA the same day.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band work" id="work">
+  <div class="wrap">
+    <h2>Where I've worked</h2>
+    <div class="jobs">
+      <article class="job">
+        <div>
+          <h3>AI Engineer</h3>
+          <div class="org">HorAIzen (CAI3P0)</div>
+          <div class="when">04/2024 – now · Remote</div>
+        </div>
+        <div class="groups">
+          <div>
+            <h4>Agents</h4>
+            <ul>
+              <li>LangGraph agents that research properties, estimate value and write the deal analysis investors use to decide.</li>
+              <li>A multi-agent exit-strategy analysis where all the financial math runs in a deterministic engine, so every number can be audited.</li>
+              <li>A custom Redis (AWS MemoryDB) checkpointer so users can chat with agents and edit the reports they generate.</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Making them trustworthy</h4>
+            <ul>
+              <li>LangSmith evals and monitoring that score agent output and show where agents fail in production traces.</li>
+              <li>A multi-model consensus check that validates property comps by combining parallel LLM judgments with deterministic scoring.</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Infrastructure</h4>
+            <ul>
+              <li>Core entities in a 20-entity DynamoDB single-table schema, with GSIs and conditional transactions that keep an append-only offer history consistent.</li>
+              <li>AWS (ECS, Lambda, S3, Textract, Redis, Docker) with CDK and GitLab CI/CD, including IAM, secrets, auth and prompt-injection defenses.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+      <article class="job">
+        <div>
+          <h3>Research Assistant</h3>
+          <div class="org">Western Washington University, NSF-funded</div>
+          <div class="when">04/2022 – 03/2024 · Bellingham, WA</div>
+        </div>
+        <div class="groups">
+          <div>
+            <h4>Video understanding</h4>
+            <ul>
+              <li>Ran 200+ PyTorch experiments and ablations on latent representations of video, with a 58% improvement on a new timestamp-prediction task.</li>
+              <li>Wrote the video processing, training and evaluation code the team reused.</li>
+              <li>Designed experiments with faculty and checked which results held up across model architectures.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band story" id="story">
+  <svg class="float" data-s="-.2" style="right:6%;top:60px;width:clamp(90px,14vw,180px)" viewBox="0 0 100 100" aria-hidden="true"><g class="spin"><path d="M50 0 l7 36 36-16-24 30 31 0-31 0 24 30-36-16-7 36-7-36-36 16 24-30-31 0 31 0-24-30 36 16z" fill="#e3a92f" opacity=".9"/></g></svg>
+  <svg class="float" data-s=".15" style="right:18%;bottom:80px;width:clamp(70px,9vw,120px)" viewBox="0 0 100 60" aria-hidden="true"><path d="M5 50 q40-60 90-30 q-35-5-60 30z" fill="#a8b796"/></svg>
+  <div class="wrap">
+    <h2>I go after the things people call impossible</h2>
+    <p class="intro">I love engineering and I love making things, and I don't think I have to choose. Here's the road so far.</p>
+    <ol class="tl">
+      <li><span class="y">2017</span><div><h3>Won competitions in Vietnam</h3><p>Where the habit of chasing hard things started.</p></div></li>
+      <li><span class="y">2021</span><div><h3>AWS Machine Learning Scholarship</h3><p>Awarded 06/2021, my first serious step into machine learning.</p></div></li>
+      <li><span class="y">2021</span><div><h3>Started a vlog channel</h3><p>Filming, editing and telling stories. The creative side never went away.</p></div></li>
+      <li><span class="y">2022</span><div><h3>NSF-funded research</h3><p>Video understanding research at Western Washington University. International Achievement Award, 2022–2024.</p></div></li>
+      <li><span class="y">2024</span><div><h3>B.S. Computer Science, Minor in Mathematics</h3><p>Graduated from Western Washington University in 03/2024.</p></div></li>
+      <li><span class="y">Now</span><div><h3>Building AI agents at HorAIzen</h3><p>Agents that real estate investors use to make real decisions.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div id="mq"></div></div>
+
+<section class="band skills" id="skills">
+  <div class="wrap">
+    <h2>What's in the toolbox</h2>
+    <div class="sk" id="sk"></div>
+    <div class="edu">
+      <div><b>B.S. Computer Science, Minor in Mathematics</b>Western Washington University, 03/2024</div>
+      <div><b>International Achievement Award</b>2022–2024</div>
+      <div><b>AWS Machine Learning Scholarship</b>06/2021</div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <svg class="float" data-s="-.15" style="right:-40px;top:-40px;width:clamp(180px,28vw,360px)" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="#e3a92f"/><circle cx="100" cy="100" r="60" fill="#6d1f2c"/></svg>
+  <div class="wrap">
+    <h2>Got an impossible idea?</h2>
+    <p class="intro">I'm always up for talking about AI agents, hard problems, or something creative you're dreaming up.</p>
+    <div class="links">
+      <span class="mail">averygnle@gmail.com</span>
+      <button class="btn" id="copy" type="button">Copy email</button>
+      <a class="btn alt" href="https://linkedin.com/in/avery-le">LinkedIn</a>
+      <a class="btn alt" href="https://github.com/averyle">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer class="wood">
+  <div class="wrap"><span>© 2026 Avery Le</span><span>Made in Seattle</span></div>
+</footer>
+
+<script>
+{
+  const skills = [
+    ['Languages', ['Python','SQL','Java','C/C++','Swift','Bash']],
+    ['LLM and ML', ['LangGraph','LangSmith','RAG','Prompt engineering','LLM evals','PyTorch']],
+    ['Cloud and tools', ['AWS ECS','Lambda','S3','Textract','IAM','CDK','Docker','Redis','GitLab CI/CD','Git','REST APIs']]
+  ];
+  document.getElementById('sk').innerHTML = skills.map(([h, xs]) =>
+    `<div><h3>${h}</h3><div class="chips">${xs.map(x => `<span>${x}</span>`).join('')}</div></div>`).join('');
+
+  const words = ['AI agents','LangGraph','evals','PyTorch','AWS','making things','vlogging','chasing the impossible'];
+  const run = words.map(w => `<span>${w}</span><span>✦</span>`).join('');
+  document.getElementById('mq').innerHTML = run + run;
+
+  // TV channels
+  const chans = [...document.querySelectorAll('.ch')];
+  const knob = document.getElementById('knob');
+  let c = 0;
+  document.getElementById('chan').addEventListener('click', () => {
+    chans[c].style.display = 'none';
+    c = (c + 1) % chans.length;
+    chans[c].style.display = '';
+    knob.style.transformOrigin = '443px 414px';
+    knob.style.transition = 'transform .3s';
+    knob.style.transform = `rotate(${c * 120}deg)`;
+  });
+
+  // copy email
+  const copy = document.getElementById('copy');
+  copy.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('averygnle@gmail.com'); copy.textContent = 'Copied!'; }
+    catch (e) { copy.textContent = 'Select the address to copy'; }
+    setTimeout(() => copy.textContent = 'Copy email', 2000);
+  });
+
+  // parallax
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const layers = [...document.querySelectorAll('[data-s]')];
+  let ticking = false;
+  const update = () => {
+    const vh = innerHeight;
+    for (const el of layers) {
+      const r = el.parentElement.getBoundingClientRect();
+      const d = (r.top + r.height / 2) - vh / 2;
+      el.style.transform = `translateY(${(d * parseFloat(el.dataset.s)).toFixed(1)}px)`;
+    }
+    ticking = false;
+  };
+  if (!still) {
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    addEventListener('resize', update);
+    update();
+  }
+}
+</script>
+</body>
+</html>
