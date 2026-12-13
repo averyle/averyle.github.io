@@ -89,7 +89,7 @@ h2.big{font-size:clamp(56px,9vw,120px);line-height:.95}
 .vals .d{margin:0 0 0 40px;max-width:46ch;font-size:16px;line-height:1.55;color:var(--rose);max-height:0;opacity:0;overflow:hidden;transition:max-height .5s cubic-bezier(.2,.8,.2,1),opacity .4s,margin .5s}
 .vals li.on button{color:var(--cream);transform:translateX(14px)}
 .vals li.on .d{max-height:220px;opacity:1;margin:-2px 0 18px 54px}
-.stk{position:absolute;height:auto;transform:translate(-50%,-50%) rotate(var(--r));pointer-events:none;will-change:transform;filter:drop-shadow(0 6px 8px rgba(8,1,2,.45))}
+.stk{position:absolute;height:auto;transform:translate(-50%,-50%) rotate(var(--r));pointer-events:none;will-change:transform;opacity:.92;user-select:none}
 .desk-band.static .pin{height:auto}.desk-band.static .stage{position:relative;height:auto;padding-block:clamp(64px,9vw,130px)}
 @media(max-width:820px){
   .pin{height:calc(6 * 60vh + 100vh)}
@@ -107,7 +107,7 @@ h2.big{font-size:clamp(56px,9vw,120px);line-height:.95}
   .vals li.on button{transform:translateX(6px)}
   .stk{width:clamp(44px,14vw,64px)!important}
   .stk.m-hide{display:none}
-  .stk{left:var(--mx)!important;top:var(--my)!important}
+  .stk{left:var(--mx)!important;top:var(--my)!important;opacity:.2;z-index:0}
 }
 /* about */
 .about{overflow:hidden;background:linear-gradient(#2f0810,rgba(47,8,16,0) 260px),var(--bg)}
@@ -271,7 +271,7 @@ html.nc,html.nc *{cursor:none!important}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="stkf" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="4" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".08" numOctaves="2" seed="3" result="t"/><feDisplacementMap in="d" in2="t" scale="3" result="dd"/><feFlood flood-color="#f3ead9"/><feComposite in2="dd" operator="in" result="bk"/><feMerge><feMergeNode in="bk"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="torn" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".045 .06" numOctaves="5" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="11" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="torn" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".045 .06" numOctaves="5" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="11" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <div id="cur" aria-hidden="true"><svg viewBox="0 0 20 22"><path d="M2 2 L18 9.5 L9 18.5 Z"/></svg><span></span></div>
 
 <nav class="side" id="side" aria-label="Sections">
@@ -327,13 +327,13 @@ html.nc,html.nc *{cursor:none!important}
 <section class="desk-band" id="desk">
   <div class="pin" id="pin">
     <div class="stage" id="stage">
-    <svg class="stk" data-sp="-120" data-spin="18" data-r="-12" style="left:4%;top:12%;--mx:80%;--my:11%;width:92px;--r:-12deg" viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#stkf)"><path d="M50 9 L61 37 L91 39 L67 57 L76 89 L50 71 L24 88 L33 57 L9 38 L39 36 Z" fill="#e3b04b" stroke="#2a0a0e" stroke-width="3" stroke-linejoin="round"/><path d="M40 44 Q44 40 49 41" fill="none" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/></g></svg>
-    <svg class="stk" data-sp="160" data-spin="-10" data-r="8" style="left:5%;top:88%;--mx:9%;--my:95%;width:112px;--r:8deg" viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#stkf)"><path d="M60 30 L74 4" stroke="#c2283a" stroke-width="7" stroke-linecap="round"/><path d="M60 30 L74 4" stroke="#2a0a0e" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".5"/><path d="M24 30 H76 L70 88 Q69 94 62 94 H38 Q31 94 30 88 Z" fill="#f3ead9" stroke="#2a0a0e" stroke-width="3" stroke-linejoin="round"/><path d="M27 52 Q50 46 73 52 L70 88 Q69 92 62 92 H38 Q31 92 30 88 Z" fill="#9dbb68"/><path d="M28 52 Q40 60 50 52 Q60 44 72 52" fill="none" stroke="#e6efc9" stroke-width="3" stroke-linecap="round"/><path d="M24 30 H76" stroke="#2a0a0e" stroke-width="3" stroke-linecap="round"/><path d="M24 30 H76 L70 88 Q69 94 62 94 H38 Q31 94 30 88 Z" fill="none" stroke="#2a0a0e" stroke-width="3" stroke-linejoin="round"/><rect x="37" y="60" width="9" height="9" rx="2" fill="#fff" opacity=".55" transform="rotate(12 41 64)"/></g></svg>
-    <svg class="stk m-hide" data-sp="-200" data-spin="40" data-r="0" style="left:44%;top:9%;width:60px;--r:0deg" viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#stkf)"><path d="M50 8 Q54 45 92 50 Q54 55 50 92 Q46 55 8 50 Q46 45 50 8Z" fill="#f2c4cc" stroke="#2a0a0e" stroke-width="3" stroke-linejoin="round"/></g></svg>
-    <svg class="stk m-hide" data-sp="90" data-spin="-8" data-r="14" style="left:86%;top:7%;width:84px;--r:14deg" viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#stkf)"><path d="M14 72 L19 30 L37 50 L50 20 L63 50 L81 30 L86 72 Z" fill="#e3b04b" stroke="#2a0a0e" stroke-width="3" stroke-linejoin="round"/><path d="M15 72 H85 V82 H15 Z" fill="#c2283a" stroke="#2a0a0e" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="56" r="5" fill="#c2283a" stroke="#2a0a0e" stroke-width="2"/></g></svg>
-    <svg class="stk m-hide" data-sp="-140" data-spin="6" data-r="-8" style="left:38%;top:82%;width:110px;--r:-8deg" viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#stkf)"><text x="50" y="62" text-anchor="middle" font-family="Pinyon Script,cursive" font-size="54" fill="#c2283a">100</text><path d="M14 72 Q50 66 88 71 M20 81 Q52 76 82 80" fill="none" stroke="#c2283a" stroke-width="3.5" stroke-linecap="round"/></g></svg>
-    <svg class="stk" data-sp="180" data-spin="14" data-r="-6" style="left:90%;top:80%;--mx:91%;--my:95%;width:78px;--r:-6deg" viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#stkf)"><path d="M18 36 Q50 26 84 32 M38 33 Q36 60 27 80 M64 32 Q60 64 70 80 Q77 84 82 74" fill="none" stroke="#f3ead9" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
-    <svg class="stk m-hide" data-sp="240" data-spin="60" data-r="20" style="left:41%;top:46%;width:44px;--r:20deg" viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#stkf)"><path d="M50 12 L59 39 L87 40 L65 57 L73 85 L50 69 L27 85 L35 57 L13 40 L41 39 Z" fill="#c2283a" stroke="#2a0a0e" stroke-width="3.4" stroke-linejoin="round"/></g></svg>
+    <img class="stk" src="img/stickers/star.png" alt="" aria-hidden="true" data-sp="-120" data-spin="18" data-r="-12" style="left:4%;top:12%;width:96px;--r:-12deg;--mx:62%;--my:30%">
+    <img class="stk m-hide" src="img/stickers/sparkles.png" alt="" aria-hidden="true" data-sp="-200" data-spin="30" data-r="6" style="left:45%;top:10%;width:64px;--r:6deg">
+    <img class="stk m-hide" src="img/stickers/sparkles.png" alt="" aria-hidden="true" data-sp="90" data-spin="-8" data-r="-8" style="left:88%;top:9%;width:58px;--r:-8deg">
+    <img class="stk m-hide" src="img/stickers/star.png" alt="" aria-hidden="true" data-sp="240" data-spin="60" data-r="20" style="left:41%;top:47%;width:40px;--r:20deg">
+    <img class="stk" src="img/stickers/sparkles.png" alt="" aria-hidden="true" data-sp="160" data-spin="-10" data-r="-6" style="left:6%;top:86%;width:88px;--r:-6deg;--mx:9%;--my:95%">
+    <img class="stk m-hide" src="img/stickers/star.png" alt="" aria-hidden="true" data-sp="-140" data-spin="16" data-r="-18" style="left:38%;top:84%;width:54px;--r:-18deg">
+    <img class="stk" src="img/stickers/star.png" alt="" aria-hidden="true" data-sp="180" data-spin="14" data-r="10" style="left:91%;top:82%;width:66px;--r:10deg;--mx:91%;--my:95%">
     <div class="pwrap">
       <header class="phead">
         <h2 class="script">What I bring</h2>
