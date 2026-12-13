@@ -242,13 +242,10 @@ details .body{padding:6px 4px 26px;max-width:70ch;color:var(--rose)}
 .prints:focus-visible{outline:2px solid var(--cream);outline-offset:8px;border-radius:6px}
 .print{backface-visibility:hidden;position:absolute;left:5%;top:4%;width:90%;margin:0;padding:10px 10px 0;isolation:isolate;transform:translate(var(--x,0),var(--y,0)) rotate(var(--r,0deg));transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .4s}
 .print::before{content:"";position:absolute;inset:-5.26% -4% -9.65%;z-index:-1;background:url(img/paper-l.png) 0 0/100% 100% no-repeat;pointer-events:none}
-.print.tall::before{inset:-4.11% -6.67% -7.53%;background-image:url(img/paper-p.png)}
 .print[aria-hidden="true"]::after,.print[aria-hidden="true"] figcaption::after{opacity:0}
 .print::after,.print figcaption::after{content:"";position:absolute;width:clamp(58px,7vw,84px);height:22px;background:linear-gradient(180deg,rgba(255,250,235,.72),rgba(232,220,192,.6));box-shadow:0 1px 2px rgba(0,0,0,.12);clip-path:polygon(0 8%,6% 0,12% 10%,20% 0,100% 0,100% 92%,94% 100%,88% 90%,80% 100%,0 100%);transition:opacity .3s}
 .print::after{top:-6px;left:-18px;transform:rotate(-38deg)}
 .print figcaption::after{bottom:-6px;right:-18px;transform:rotate(-38deg)}
-.print.tall{left:30%;width:40%}
-.print.tall img{aspect-ratio:2/3}
 .print img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;user-select:none}
 .print figcaption{font:italic 500 clamp(15px,1.5vw,18px)/1.2 "Cormorant Garamond",serif;color:var(--ink);padding:9px 4px 11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .print.fly{transform:translate(70%,-14%) rotate(16deg);opacity:0}
@@ -442,7 +439,6 @@ html.nc,html.nc *{cursor:none!important}
         <div class="prints" id="prints" role="button" tabindex="0" aria-label="Show the next photo" data-cur="next">
           <figure class="print"><img src="img/film/seattle.jpg" alt="The Space Needle across Lake Union at golden hour" width="1100" height="733" loading="lazy" draggable="false"><figcaption>Space Needle from Lake Union, Seattle</figcaption></figure>
           <figure class="print"><img src="img/film/mailbox.jpg" alt="The sticker-covered mailbox at the top of Mailbox Peak" width="1100" height="733" loading="lazy" draggable="false"><figcaption>The summit of Mailbox Peak, WA</figcaption></figure>
-          <figure class="print tall"><img src="img/film/colchuck.jpg" alt="Granite cliffs and pines rising above the green water of Colchuck Lake" width="733" height="1100" loading="lazy" draggable="false"><figcaption>Colchuck Lake, WA</figcaption></figure>
           <figure class="print"><img src="img/film/hollywood.jpg" alt="The Hollywood sign on a hazy afternoon" width="1100" height="733" loading="lazy" draggable="false"><figcaption>Hollywood Hills, Los Angeles</figcaption></figure>
           <figure class="print"><img src="img/film/grad.jpg" alt="Avery in a graduation gown holding three bouquets and a diploma" width="1100" height="733" loading="lazy" draggable="false"><figcaption>Graduation day, WWU 2024</figcaption></figure>
           <figure class="print"><img src="img/film/cardinal.jpg" alt="A red-crested cardinal perched in a tree" width="1100" height="733" loading="lazy" draggable="false"><figcaption>A red-crested cardinal, Hawaiʻi</figcaption></figure>
