@@ -251,8 +251,8 @@ details .body{padding:6px 4px 26px;max-width:70ch;color:var(--rose)}
 /* contact */
 .contact{background:radial-gradient(80% 100% at 80% 100%,var(--crim) 0%,var(--red) 35%,var(--deep) 85%);text-align:center;overflow:hidden}
 .contact h2{font-family:"Pinyon Script",cursive;font-size:clamp(90px,16vw,220px);line-height:.95}
-.contact p{margin:18px auto 30px;color:var(--rose);font-size:19px}
-.mail{display:block;font-family:"Cormorant Garamond",serif;font-size:clamp(28px,4.4vw,52px);margin-bottom:24px;overflow-wrap:anywhere}
+.contact p{text-wrap:balance;margin:18px auto 30px;color:var(--rose);font-size:19px}
+.mail{display:block;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(20px,2.2vw,28px);letter-spacing:.02em;color:var(--rose);margin-bottom:24px;overflow-wrap:anywhere}
 .links{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
 footer{background:var(--deep);padding:22px max(5vw,16px);font-size:15px;color:var(--mute)}
 footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -505,7 +505,7 @@ const fine = matchMedia('(pointer: fine)').matches;
 
 /* ---------- timeline ---------- */
 const road = [
-  ['2017', 'Competition wins', 'Won competitions in Vietnam. Where the habit of chasing hard things started.'],
+  ['2017', 'First place, TIS The Pitch', 'At 15, I was the youngest in a field of high schoolers pitching solutions to social issues, in English. I took first place out of about 1,300 students, and a full scholarship.'],
   ['2021', 'AWS ML Scholarship', 'Awarded the AWS Machine Learning Scholarship in 06/2021.'],
   ['2021', 'A vlog channel', 'Filming, editing and telling stories. The creative side never left.'],
   ['2022', 'NSF-funded research', 'Video understanding research at Western Washington University, plus the International Achievement Award, 2022–2024.'],
