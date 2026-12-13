@@ -95,6 +95,7 @@ h2.big{font-size:clamp(56px,9vw,120px);line-height:.95}
 .about .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,90px);align-items:center}
 .about h2{font-family:"Pinyon Script",cursive;font-size:clamp(72px,10vw,140px);margin-bottom:20px}
 .about p{font-size:clamp(17px,1.5vw,19px)}
+.about .lede{font:italic 400 clamp(28px,2.8vw,38px)/1.2 "Cormorant Garamond",serif;color:var(--cream);margin:0 0 18px}
 .frame{justify-self:center;width:min(520px,100%);position:relative;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(-3deg);transition:transform .2s ease-out}
 .film{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:34px 12px;background-color:#a3202a;box-shadow:0 20px 40px rgba(0,0,0,.45);
 background-image:repeating-linear-gradient(90deg,transparent 0 10px,#efe4d2 10px 22px,transparent 22px 32px),repeating-linear-gradient(90deg,transparent 0 10px,#efe4d2 10px 22px,transparent 22px 32px);
@@ -289,9 +290,10 @@ html.nc,html.nc *{cursor:none!important}
   <div class="wrap">
     <div>
       <h2>About Me</h2>
-      <p>I'm Avery, an AI engineer in Seattle. I build agents, workflows and automations that make life easier for me and the people I work with. Then I make sure people can trust them, with evals, consensus checks and math you can audit.</p>
-      <p>I studied computer science and math at Western Washington University and did NSF-funded research on video understanding. Along the way I ran a vlog channel and kept making things on the side.</p>
-      <p>If someone tells me an idea is impossible, that's usually where I start.</p>
+      <p class="lede">I've always been intrigued by numbers.</p>
+      <p>In high school I chased math competitions. In college it was competitive programming, plus my fair share of LeetCode. I like hard problems, and I like solving them first.</p>
+      <p>That pull led me to computer science and math at Western Washington University, NSF-funded research on video understanding, and then to AI engineering in Seattle. I build agents, workflows and automations that make life easier, and I make sure people can trust them, with evals, consensus checks and math you can audit.</p>
+      <p>I'm happiest on the innovative side of the work, trying the approach nobody has tried yet. If someone tells me an idea is impossible, that's usually where I start.</p>
     </div>
     <div class="frame" id="frame">
       <div class="film">
