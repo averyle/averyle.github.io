@@ -277,8 +277,8 @@ html.nc,html.nc *{cursor:none!important}
 
 <nav class="side" id="side" aria-label="Sections">
   <a href="#about"><span>About</span><i></i></a>
-  <a href="#desk"><span>The desk</span><i></i></a>
   <a href="#results"><span>Work</span><i></i></a>
+  <a href="#desk"><span>The desk</span><i></i></a>
   <a href="#story"><span>Story</span><i></i></a>
   <a href="#skills"><span>Toolkit</span><i></i></a>
   <a href="#off"><span>Off the clock</span><i></i></a>
@@ -287,8 +287,8 @@ html.nc,html.nc *{cursor:none!important}
 <button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span><span></span></button>
 <nav class="menu" id="menu" aria-label="Menu">
   <a href="#about">About</a>
-  <a href="#desk">The desk</a>
   <a href="#results">Work</a>
+  <a href="#desk">The desk</a>
   <a href="#story">Story</a>
   <a href="#skills">Toolkit</a>
   <a href="#off">Off the clock</a>
@@ -325,6 +325,20 @@ html.nc,html.nc *{cursor:none!important}
   </div>
 </section>
 
+<section class="band results" id="results">
+  <div class="wrap">
+    <h2 class="serif"><em>What I worked on</em></h2>
+    <p class="lead">From 04/2024 to 2026 I was an AI engineer at HorAIzen, an AI platform that helps real estate investors analyze deals. A few things I built there:</p>
+    <ol class="did">
+      <li><b>Deal agents</b><span>Agents that research a property, estimate its value and write the analysis an investor reads before deciding.</span></li>
+      <li><b>Better comps</b><span>Reworked how the comps agent pulls and ranks market data, so estimates lean on recent, accurate sales.</span></li>
+      <li><b>Document pipeline</b><span>A pipeline that reads leases and financial statements and turns them into clean data our users work from.</span></li>
+      <li><b>Cheaper inference</b><span>Moved containerized inference from ECS to Lambda with a custom warm-up step, which cut its cost by over 90%.</span></li>
+    </ol>
+    <a class="pill rl" href="resume.pdf" download="Avery-Le-Resume.pdf" data-cur="download">Download my résumé</a>
+  </div>
+</section>
+
 <section class="desk-band" id="desk">
   <div class="pin" id="pin">
     <div class="stage" id="stage">
@@ -352,20 +366,6 @@ html.nc,html.nc *{cursor:none!important}
       </ol>
     </div>
     </div>
-  </div>
-</section>
-
-<section class="band results" id="results">
-  <div class="wrap">
-    <h2 class="serif"><em>What I worked on</em></h2>
-    <p class="lead">From 04/2024 to 2026 I was an AI engineer at HorAIzen, an AI platform that helps real estate investors analyze deals. A few things I built there:</p>
-    <ol class="did">
-      <li><b>Deal agents</b><span>Agents that research a property, estimate its value and write the analysis an investor reads before deciding.</span></li>
-      <li><b>Better comps</b><span>Reworked how the comps agent pulls and ranks market data, so estimates lean on recent, accurate sales.</span></li>
-      <li><b>Document pipeline</b><span>A pipeline that reads leases and financial statements and turns them into clean data our users work from.</span></li>
-      <li><b>Cheaper inference</b><span>Moved containerized inference from ECS to Lambda with a custom warm-up step, which cut our cloud bill a lot.</span></li>
-    </ol>
-    <a class="pill rl" href="resume.pdf" download="Avery-Le-Resume.pdf" data-cur="download">Download my résumé</a>
   </div>
 </section>
 
